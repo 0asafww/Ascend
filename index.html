@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#09090e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Ascend">
+  <meta name="description" content="Bakım, saç, duruş, konuşma ve stil: 36 rehber, 19 adımlı rutin, su takibi ve yıllık tutarlılık haritası.">
+  <title>Ascend — Bakımlı görünmek şans değil</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./guides.js" defer></script>
+  <script src="./products.js" defer></script>
+  <script src="./academy.js" defer></script>
+  <script src="./vendor/react.production.min.js" defer></script>
+  <script src="./vendor/react-dom.production.min.js" defer></script>
+  <script src="./vendor/htm.umd.js" defer></script>
+  <script src="./app.js" defer></script>
+  <script src="./react-ui.js" defer></script>
+</head>
+<body>
+  <div class="boot" id="boot" aria-hidden="true">
+    <div class="boot-mark"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></div>
+    <span class="boot-name">ASCEND</span>
+    <span class="boot-line"><i></i></span>
+  </div>
+
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#bugun" aria-label="Ascend ana sayfa" data-nav="home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        <span class="brand-copy"><strong>ASCEND</strong><small>GLOW-UP MOTORU</small></span>
+      </a>
+      <button class="install-button" id="install-button" type="button"><span aria-hidden="true">＋</span> Ana ekrana ekle</button>
+    </header>
+
+    <main id="main-content">
+      <section class="screen is-active" id="screen-home" aria-labelledby="home-title">
+        <div class="day-hero">
+          <div class="day-hero-top">
+            <span class="eyebrow">BUGÜN</span>
+            <span class="day-date" id="home-date">Bugün</span>
+          </div>
+          <h1 id="home-title">senin <span>ideal günün</span></h1>
+          <p class="day-sub">Beş hamle, saatine göre sıralı. Birini tamamla; sıradaki kendiliğinden öne gelir.</p>
+          <div class="day-progress">
+            <div class="day-progress-copy">
+              <span class="day-progress-label">GÜNLÜK İLERLEME</span>
+              <strong id="tasks-count">0 / 5 tamam</strong>
+              <div class="segments" id="day-segments" aria-hidden="true"></div>
+            </div>
+            <div class="day-meter" id="day-meter" role="img" aria-label="Günlük ilerleme yüzde 0">
+              <svg viewBox="0 0 44 44" aria-hidden="true">
+                <circle class="day-meter-track" cx="22" cy="22" r="18"></circle>
+                <circle class="day-meter-fill" id="day-ring-fill" cx="22" cy="22" r="18"></circle>
+              </svg>
+              <span id="daily-percent">%0</span>
+            </div>
+          </div>
+        </div>
+
+        <article class="schedule-card" aria-labelledby="schedule-title">
+          <div class="schedule-head">
+            <div><span class="eyebrow muted">GÜNÜN AKIŞI</span><h2 id="schedule-title">Bugünün listesi</h2></div>
+            <span class="schedule-count" id="section-count">0/5</span>
+          </div>
+          <div class="schedule-list" id="task-list" aria-live="polite"></div>
+        </article>
+        <p class="quiet-note">Bir görev kaçtı mı? Boş ver. Yarın yeni gün, yeni seri.</p>
+
+        <div id="water-root"></div>
+
+        <article class="week-card glass" aria-labelledby="week-title">
+          <div class="week-head">
+            <div><span class="eyebrow muted">HAFTALIK AKTİVİTE</span><strong class="week-title" id="week-title">Görev ritmi</strong></div>
+            <div class="week-meta"><span id="week-total">0 görev</span><span id="week-range"></span></div>
+          </div>
+          <div class="week-strip" id="week-strip" role="group" aria-label="Günlük tamamlanan görev grafiği"></div>
+        </article>
+
+        <div class="glow-tiles" aria-label="Kısa özet">
+          <article class="glow-tile">
+            <span class="glow-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 2.2 5.5 5.8.5-4.4 3.7 1.3 5.8L12 15.5l-4.9 3 1.3-5.8L4 9l5.8-.5L12 3Z"/></svg></span>
+            <strong id="total-xp">0</strong><span>XP</span>
+          </article>
+          <article class="glow-tile">
+            <span class="glow-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21a7 7 0 0 0 7-7c0-4-4-6-4-11-5 3-7 7-6 10-2-1-3-3-3-3a9 9 0 0 0 6 11Z"/></svg></span>
+            <strong id="streak-count">0</strong><span>SERİ</span>
+          </article>
+          <article class="glow-tile">
+            <span class="glow-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span>
+            <strong id="done-count">0</strong><span>TAMAM</span>
+          </article>
+          <article class="glow-tile">
+            <span class="glow-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="3"/><path d="M8 3v4m8-4v4M4 10h16"/></svg></span>
+            <strong id="active-days">0</strong><span>AKTİF GÜN</span>
+          </article>
+        </div>
+
+        <article class="level-card glass">
+          <div class="level-top">
+            <div><span class="eyebrow muted">SEVİYEN</span><strong id="rank-name">Başlangıç</strong></div>
+            <span class="level-mark" aria-hidden="true">✦</span>
+          </div>
+          <span class="level-track"><i id="rank-bar-fill"></i></span>
+          <small id="rank-next">İlk hamleni yap</small>
+        </article>
+
+        <article class="privacy-strip glass">
+          <span class="privacy-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+          <div><strong>Hesap yok, bulut yok.</strong><p>XP, seri ve günlükler bu cihazda kalır. Hiçbir şey yüklenmez.</p></div>
+          <span class="privacy-lock" aria-label="Cihazında saklanır"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span>
+        </article>
+      </section>
+
+      <section class="screen" id="screen-plan" aria-labelledby="plan-title" hidden>
+        <div class="page-intro"><span class="eyebrow muted">KİŞİSEL PLANIN</span><h1 id="plan-title">Abartma.<br><span>Her gün.</span></h1><p>Bakım, saç, duruş, konuşma ve stil tek planda. Hepsini aynı anda yapma; sıradakini yap, devam et.</p></div>
+
+        <article class="timeline-card routine-card" aria-labelledby="routine-title">
+          <div class="routine-top">
+            <div class="timeline-head"><span class="eyebrow muted">BUGÜN · 19 ADIM</span><h2 id="routine-title">Bugünün rutini</h2></div>
+            <span class="routine-count" id="routine-count" aria-label="0 / 19 rutin adımı tamamlandı">0/19</span>
+          </div>
+          <p class="routine-note">Ürünlerin adıyla sabah, gün içi ve akşam. “Öneri” yazanlar dolabında yok; tek tek, 2–4 hafta arayla ekle.</p>
+          <div id="routine-root"></div>
+        </article>
+
+        <div class="plan-stack">
+          <article class="plan-card glass">
+            <div class="plan-card-top"><span class="plan-icon icon-lime"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.2 6 11a6 6 0 1 1-12 0c0-4.8 6-11 6-11Z"/><path d="M9 15a3 3 0 0 0 3 3"/></svg></span><span class="plan-tag">HER GÜN</span></div>
+            <h2>Cilt rutini</h2>
+            <p>Cildin genel olarak temiz, sadece T bölgesi hafif parlıyor. Sertçe kurutma; nazik temizle, hafif nemlendir, gündüz SPF’yi atlama.</p>
+            <div class="plan-chips"><span>Karma cilt</span><span>Hafif nemlendirici</span><span>SPF 30+</span></div>
+          </article>
+          <article class="plan-card glass">
+            <div class="plan-card-top"><span class="plan-icon icon-purple"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8c3-5 6 5 9 0s6 5 9 0M3 16c3-5 6 5 9 0s6 5 9 0"/></svg></span><span class="plan-tag">SAÇINA GÖRE</span></div>
+            <h2>Yoğun kıvırcık saç</h2>
+            <p>Buklelerin nemliyken şekil alır, kuru hâlde kabarır. Az ürün, hafif jel, düşük ısı; kuru saçta taramayı bırak.</p>
+            <div class="plan-chips"><span>Leave-in</span><span>Hafif jel</span><span>Düşük ısı difüzör</span><span>Saç derisi masajı</span></div>
+          </article>
+          <article class="plan-card glass">
+            <div class="plan-card-top"><span class="plan-icon icon-blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16 10 10l4 4 6-7M14 7h6v6"/></svg></span><span class="plan-tag">HAFTALIK</span></div>
+            <h2>Hareket & duruş</h2>
+            <p>Yürüyüş veya kısa bir kuvvet seansı seç. Günde 5 dk duruş sıfırlama ekle; abartılı hedefler değil, düzenli olan işe yarar.</p>
+            <div class="plan-chips"><span>Yürüyüş</span><span>Kuvvet</span><span>Duruş</span><span>Esneme</span></div>
+          </article>
+          <article class="plan-card glass">
+            <div class="plan-card-top"><span class="plan-icon icon-orange"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3 21 17M7 3l-3 3 14 14 3-3M14 10l6-6 3 3-6 6M3 21l6-6"/></svg></span><span class="plan-tag">KUAFÖRE GÖSTER</span></div>
+            <h2>Kesim, bakım & stil</h2>
+            <p>Oval–uzun yüzde üstü abartma; low/mid taper ve öne–yana bukle katlarını kuaförünle konuş. Giyimde beden uyumu ve temizlik her şeyden önce gelir.</p>
+            <div class="plan-chips"><span>Low/mid taper</span><span>Orta üst hacmi</span><span>Bedenine uygun giyim</span><span>Temiz bakım</span></div>
+          </article>
+        </div>
+
+        <div id="products-root"></div>
+
+        <div class="callout"><span class="callout-mark">i</span><p>Puan yok, teşhis yok. Kemik yapını egzersizle değiştirdiğini söyleyenlere de temkinli yaklaş.</p></div>
+      </section>
+
+      <section class="screen" id="screen-guide" aria-labelledby="guide-title" hidden>
+        <div class="page-intro"><span class="eyebrow muted">GLOW-UP REHBERİ</span><h1 id="guide-title">Bakımlı görünmek<br><span>şans değil.</span></h1><p>36 rehber; işe yarayan, abartısız şeyler. Neyi yapacağını, neden fark edeceğini ve nerede duracağını yazdık. Ürün pazarlaması yok.</p></div>
+
+        <div id="glowup-root"></div>
+        <div class="callout"><span class="callout-mark">i</span><p>Hepsi genel bakım ve iletişim önerisi; teşhis değil. Ağrı, ani şişlik, enfeksiyon veya cilt tepkisi olursa dur ve bir uzmana sor.</p></div>
+      </section>
+
+      <section class="screen" id="screen-academy" aria-label="Akademi" hidden>
+        <div id="academy-root"></div>
+      </section>
+
+      <section class="screen" id="screen-analysis" aria-labelledby="analysis-title" hidden>
+        <div class="page-intro"><span class="eyebrow muted">SANA ÖZEL PROFİL</span><h1 id="analysis-title">Bu plan<br><span>sana göre.</span></h1><p>Önceki fotoğraflara göre başladık. Sorulara ne kadar dürüst cevap verirsen plan o kadar sana benzer.</p></div>
+        <article class="personal-snapshot">
+          <div class="snapshot-heading"><div><span class="eyebrow muted">ÖNCEKİ FOTOĞRAFLARDAN</span><h2>Başlangıç noktan</h2></div><span class="snapshot-mark" aria-hidden="true">✦</span></div>
+          <div class="snapshot-grid">
+            <div class="snapshot-item"><span>YÜZ</span><strong>Oval, hafif uzun</strong><small>Alın belirgin; çene hattı yumuşak</small></div>
+            <div class="snapshot-item"><span>SAÇ</span><strong>Sık kıvırcık · yaklaşık 3A–3B</strong><small>Yoğun; yanlar kısa, üst daha uzun</small></div>
+            <div class="snapshot-item"><span>CİLT</span><strong>Genel olarak temiz</strong><small>T bölgesinde hafif parlama; ara sıra küçük kızarıklık</small></div>
+          </div>
+          <p class="snapshot-note">Gür kaşlar, dolgun dudaklar, profilden düz burun: öne çıkanlar bunlar. Göz altı gölgesi ışığa ve uykuya göre değişir; selfie açısı da yüzü olduğundan farklı gösterebilir. Ölçüm değil, gözlem.</p>
+        </article>
+
+        <form class="profile-form" id="profile-form">
+          <div id="profile-questions"></div>
+          <button class="primary-button" type="submit">Planı bana göre kur <span aria-hidden="true">↗</span></button>
+        </form>
+
+        <div class="recommendation-card" id="recommendation-card" aria-live="polite">
+          <div class="recommendation-heading"><span class="eyebrow muted">SANA ÖZEL BAŞLANGIÇ</span><span class="recommendation-spark" aria-hidden="true">✦</span></div>
+          <h2 id="recommendation-title">Bir odağını seç</h2>
+          <p id="recommendation-lead">Kaydet; öneriler burada belirsin.</p>
+          <ul class="rec-list" id="recommendation-list"></ul>
+          <div class="recommendation-foot"><span aria-hidden="true">✓</span> Tavsiye, teşhis değil.</div>
+        </div>
+
+        <article class="data-card glass">
+          <div class="data-head"><span class="eyebrow muted">VERİLERİN</span></div>
+          <h2>Yedek al, geri yükle</h2>
+          <p>Her şey bu cihazda. Yedek dosyasını indirip saklayabilir, başka bir cihazda geri yükleyebilirsin. Yükleme mevcut verilerin yerine geçer.</p>
+          <div class="data-actions">
+            <button type="button" class="ghost-button" id="export-button">Yedeği indir</button>
+            <label class="ghost-button file-button">Yedekten yükle<input type="file" id="import-input" accept="application/json,.json"></label>
+          </div>
+        </article>
+      </section>
+
+      <section class="screen" id="screen-progress" aria-labelledby="progress-title" hidden>
+        <div class="page-intro"><span class="eyebrow muted">İZİN KALIYOR</span><h1 id="progress-title">Ne yaptığın<br><span>burada.</span></h1><p>Her şey cihazında kalır. Noktalar ne kadar düzenli olduğunu gösterir; kimseyle yarışmıyorsun, tek rakibin dünkü sen.</p></div>
+
+        <article class="progress-hero glass">
+          <div class="progress-hero-copy">
+            <span class="eyebrow muted">TOPLAM XP</span>
+            <strong><span id="progress-xp">0</span><small> XP</small></strong>
+            <span class="progress-rank" id="progress-rank">Başlangıç seviyesi</span>
+          </div>
+          <div class="overall-gauge progress-gauge" role="img" aria-label="Sonraki seviyeye ilerleme">
+            <svg viewBox="0 0 44 44" aria-hidden="true">
+              <defs>
+                <linearGradient id="ringGrad2" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#efe7ff"/>
+                  <stop offset="1" stop-color="#8fa6ff"/>
+                </linearGradient>
+              </defs>
+              <circle class="gauge-track" cx="22" cy="22" r="18"/>
+              <circle class="gauge-fill" id="progress-gauge-fill" cx="22" cy="22" r="18"/>
+            </svg>
+            <div class="gauge-copy"><strong id="progress-percent">%0</strong><span>sonraki</span></div>
+          </div>
+        </article>
+
+        <div id="tracker-root"></div>
+
+        <article class="timeline-card milestone-card">
+          <div class="timeline-head"><span class="eyebrow muted">SEVİYELER</span><h2>Kilometre taşların</h2></div>
+          <div class="timeline" id="milestone-list"></div>
+        </article>
+
+        <button class="text-button danger" id="reset-button" type="button">Sıfırdan başla</button>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Ana gezinme">
+      <button class="nav-item is-selected" type="button" data-screen="home" aria-current="page"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10Z"/></svg></span><span>Bugün</span></button>
+      <button class="nav-item" type="button" data-screen="plan"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="3"/><path d="M8 3v4m8-4v4M4 10h16"/></svg></span><span>Rutin</span></button>
+      <button class="nav-item" type="button" data-screen="guide"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 14.3 9l5.7.5-4.3 3.7 1.3 5.6L12 16l-5 2.8 1.3-5.6L4 9.5 9.7 9 12 3.5Z"/></svg></span><span>Glow-up</span></button>
+      <button class="nav-item" type="button" data-screen="academy"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 9-5 9 5-9 5-9-5Z"/><path d="M7 11.5V17c2.5 2 7.5 2 10 0v-5.5"/><path d="M21 9v6"/></svg></span><span>Akademi</span></button>
+      <button class="nav-item" type="button" data-screen="analysis"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.4 3.9-5 7-5s5.8 1.6 7 5"/></svg></span><span>Profil</span></button>
+      <button class="nav-item" type="button" data-screen="progress"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M8 15l4-4 3 3 5-7"/></svg></span><span>İlerleme</span></button>
+    </nav>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog class="install-dialog" id="install-dialog">
+    <form method="dialog"><button class="dialog-close" aria-label="Kapat">×</button></form>
+    <div class="dialog-symbol">↗</div><span class="eyebrow muted">ASCEND • ANA EKRAN</span><h2>Cebinde her gün.</h2>
+    <p id="install-instructions">Safari’de Paylaş düğmesine, ardından “Ana Ekrana Ekle” seçeneğine dokun. Uygulama simgesi ana ekranda görünür.</p>
+    <button class="primary-button" id="install-confirm" type="button">Tamam</button>
+  </dialog>
+
+  <dialog class="install-dialog reset-dialog" id="reset-dialog">
+    <form method="dialog"><button class="dialog-close" aria-label="Kapat">×</button></form>
+    <div class="dialog-symbol is-danger" aria-hidden="true">!</div>
+    <span class="eyebrow muted">GERİ ALINAMAZ</span>
+    <h2>Her şey silinsin mi?</h2>
+    <p>XP, seri, görev geçmişi, rutin, su kaydı, rehber ilerlemesi ve profilin bu cihazdan silinir. Bu işlem geri alınamaz.</p>
+    <div class="dialog-actions">
+      <button class="ghost-button" type="button" id="reset-cancel">Vazgeç</button>
+      <button class="danger-button" type="button" id="reset-confirm">Sil ve baştan başla</button>
+    </div>
+  </dialog>
+
+  <dialog class="install-dialog welcome-dialog" id="welcome-dialog">
+    <form method="dialog"><button class="dialog-close" aria-label="Kapat">×</button></form>
+    <div class="dialog-symbol">↗</div>
+    <span class="eyebrow muted">ASCEND’E HOŞ GELDİN</span>
+    <h2>Üç adımda başla.</h2>
+    <ul class="welcome-list">
+      <li><strong>Bugün</strong><span>Günün beş hamlesini sırayla işaretle, suyunu ekle.</span></li>
+      <li><strong>Rutin</strong><span>Dolabındaki ürünlerle sabah, gün içi ve akşam adımlarını takip et.</span></li>
+      <li><strong>Glow-up & Akademi</strong><span>36 rehber ve 8 eğitimle neden–nasıl öğren.</span></li>
+    </ul>
+    <button class="primary-button" id="welcome-start" type="button">Başla</button>
+  </dialog>
+</body>
+</html>

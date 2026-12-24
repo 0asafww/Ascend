@@ -1,0 +1,756 @@
+ASCEND — SİTENİN TAM VE GERÇEK DURUMUNU ANLATAN ÜRÜN BRİFİ
+Başka bir yapay zekâya kopyalayıp verebilmen için hazırlanmıştır.
+Bu belge kod değildir. Siteyi, ekranlarını, yazılarını, tasarımını, etkileşimlerini,
+mevcut sınırlarını ve henüz yapılmamış özellikleri Türkçe olarak açıklar.
+
+======================================================================
+1. ASCEND NEDİR?
+======================================================================
+
+Ascend; kişisel bakım, saç, cilt, görünüş, giyim, egzersiz, duruş, iletişim,
+özgüven ve alışkanlıklar için hazırlanmış Türkçe bir mobil öncelikli glow-up
+web uygulamasıdır. Hedef; kullanıcıya elindeki ürünleri kullanabileceği bir
+rutin sunmak, yapılabilir küçük adımlar önermek ve ilerlemesini kendi cihazında
+takip ettirmektir. Uygulamanın dili doğrudan, motive edici ve arkadaşça olmalı;
+kullanıcıya emir yağdıran, robotik ya da sıkıcı bir anlatım olmamalıdır.
+
+Marka adı: ASCEND
+Marka alt adı: GLOW-UP MOTORU
+Sayfa başlığı: “Ascend — Bakımlı görünmek şans değil”
+Uygulama açıklaması: Bakım, saç, duruş, konuşma ve stil için rehberler, günlük
+rutin ve kullanıcının ürün dolabına göre alışveriş listesi.
+
+Önemli gerçeklik notu: Ascend şu an gerçek bir sunucuya, kullanıcı hesabına,
+uzaktan AI servisine, kamera tabanlı yüz analizine veya barkod okuyucuya bağlı
+değil. Veri tarayıcıda/cihazda saklanıyor. Profil önerileri önceden yazılmış
+kurallarla oluşturuluyor; bunlara “AI yaptı” denmemeli. Fotoğraflar yüklenmiyor.
+Tıbbi tanı, görünüş puanı ya da çekicilik puanı verilmiyor.
+
+======================================================================
+2. TASARIM DİLİ VE GÖRSEL SİSTEM
+======================================================================
+
+Genel yön: Premium, koyu, mobil ürün arayüzü. Referans hissi; koyu wellness /
+skincare uygulamalarındaki lavanta analiz kartları, Dribbble tarzı yumuşak
+cam yüzeyler ve daha cesur şeftali-turuncu odak alanlarının karışımıdır.
+Klasik bir yönetim paneli veya liste uygulaması gibi görünmemelidir.
+
+Ana zemin: Çok koyu kömür/lacivert, yaklaşık #0b0c11.
+Yüzey: #15161f ve saydam beyaz katmanlar.
+Ana metin: kırık beyaz (#f4f2f8); ikincil metin gri/lavanta tonları.
+Vurgular: açık lavanta (#d7c6ff), derin lavanta (#a98af0), buz mavisi
+(#8fa6ff), şeftali (#ffb27a), turuncu (#ff8a4c), krem (#fff4e8).
+Su takip alanında mavi ve camgöbeği parıltılar kullanılır.
+
+Yazı tipleri: DM Sans gövde metinleri ve Manrope başlıklar/sayılar için.
+Başlıklar iri, ağır, sıkı harf aralıklı ve çoğunlukla kısa iki satırlıdır.
+Örnek ana sayfa başlığı “Bugün de / bir hamle.”; ikinci satır görsel olarak
+vurgulanır. Bölüm etiketleri küçük, büyük harfli ve geniş harf aralıklıdır.
+
+Kart şekilleri: Büyük kartlar yaklaşık 24–28 px yuvarlatılmış köşeli; küçük
+kontroller ve rozetler hap/oval biçimlidir. Cam kartlarda yarı saydam gradyan,
+ince açık kontur, iç üst kenarda ışık ve yumuşak gölge bulunur. Cam efekti
+arka planı bulanıklaştırır. Tüm ekran yatayda en fazla 680 px genişlikte tutulur.
+
+Renk kontrastı ve duygusu ekranlara göre değişir:
+- Ana ekran: koyu zemin + lavanta/mavi istatistikler + büyük sıcak turuncu odak
+  kartı.
+- Rutin: açık krem/şeftali renkli zaman çizelgesi kartı.
+- Glow-up: koyu cam panel, lavanta/mavi başlıklar; açılan rehberde sıcak vurgu.
+- Takvim: açık buz mavisi cam kart; günler aktivite miktarına göre mavi/lavanta.
+- Su: koyu cam, mavi ışık, cam bardak ve mavi sıvı.
+- Profil: soğuk mavi-lavanta cam bölümler; seçili cevaplar sıcak turuncu.
+- Akademi: modüle göre lavanta, mavi, mint, şeftali, turuncu, teal veya gül
+  kurusu renk vurgusu.
+
+İkonlar çoğunlukla metinsiz, ince konturlu SVG çizgilerdir. Emoji yoğun görsel
+sistem değildir. Butonlarda çoğunlukla ikon + kısa metin veya yalnızca metin
+bulunur. Dokunma anında küçük ölçek değişimi gibi sade geri bildirimler vardır.
+Ekran değişimi kısa bir saydamlık/yukarı kayma geçişiyle açılır. Su kartındaki
+sıvı seviyesi ve dalgalar animasyonludur. Kullanıcı cihazında “hareketi azalt”
+tercihi açıksa animasyonlar en aza indirilir.
+
+Mobil yerleşim: iPhone genişliğine göre tasarlanmış tek kolon; sabit alt menü
+ve iPhone güvenli alanı (safe area) dikkate alınır. En küçük desteklenen genişlik
+320 px. Geniş ekranda içerik en fazla 680 px ortalanır ve alt menü de sayfa
+ortasında sınırlı genişlikte durur.
+
+======================================================================
+3. SİTE İSKELETİ, MENÜ VE PWA DAVRANIŞI
+======================================================================
+
+Üst alan:
+- Sol üstte açık renkli, hafif döndürülmüş kare marka işareti. İçinde sağ üste
+  yükselen çizgi ok simgesi; yanında ASCEND ve küçük “GLOW-UP MOTORU”. Marka
+  alanına dokunmak Bugün ekranına döndürür.
+- Sağ üstte “＋ Ana ekrana ekle” butonu. Android/tarayıcı yükleme penceresi
+  destekliyorsa yükleme olanağını sunar; iPhone’da Safari Paylaş → Ana Ekrana
+  Ekle yönergesini açar.
+
+Alt gezinme sabit 6 menüden oluşur. Her menüde SVG çizgi ikon ve kısa etiket:
+1) Bugün — ev ikonu
+2) Rutin — takvim ikonu
+3) Glow-up — yıldız ikonu
+4) Akademi — mezuniyet şapkası ikonu
+5) Profil — yüz/kişi ikonu
+6) İlerleme — yükselen grafik ikonu
+Seçili menü lavanta zeminli ikon hücresi ve daha açık etiketle vurgulanır.
+
+Bu bir PWA’dır: manifest.webmanifest içinde standalone ekran modu, Türkçe dil,
+uygulama adı ve koyu tema rengi tanımlıdır. Service worker ana sayfa ve statik
+kaynakları çevrimdışı önbelleğe alır; ağ varsa önce güncel kaynağı kullanmaya
+çalışır. iOS Safari’de ana ekrana eklenerek uygulama gibi açılabilir.
+
+======================================================================
+4. BUGÜN — ANA EKRAN / DASHBOARD
+======================================================================
+
+Amaç: Kullanıcı açar açmaz bugünün tarihini, günlük görevlerini, bir sonraki
+hamleyi, su durumunu ve ilerleme özetini görsün. İçerik sırası yukarıdan aşağı:
+
+4.1 Başlık ve günlük halka
+- Küçük etiket: “BUGÜN”.
+- Büyük başlık: “Bugün de” ve altında vurgulu “bir hamle.”
+- Altında gün ve tarihin Türkçe yazımı.
+- Sağda 68 px civarı dairesel ilerleme halkası. İçinde yüzde ve “bugün” yazısı.
+  Halka günlük 5 görevden kaçının tamamlandığını gösterir. Tamamlama değiştikçe
+  yüzde, halka, skor ve çubuk birlikte güncellenir.
+
+4.2 Günlük skor çubuğu
+- Sol etiket: “Bugünkü skor”. Sağda “0/5” gibi sayaç.
+- İnce, yuvarlak uçlu bar; lavanta/şeftali gradyanla tamamlanma oranında dolar.
+
+4.3 Odak / sıradaki hamle kartı
+- Büyük sıcak şeftali-turuncu gradyan dış kart ve sağ üstte ışık küresi.
+- Üst etiket: “ŞİMDİ SIRA”; yanında kazanılacak XP rozeti (ör. “+15 XP”).
+- İçeride açık krem cam panel, küçük görev çizgi ikonu, görev başlığı ve kısa
+  açıklama. Koyu renkli tam genişlik butonu “▶ Başla”.
+- Buton kullanıcıyı görev listesinde sıradaki tamamlanmamış göreve kaydırır ve
+  o görevi kısa süre hafif parıltıyla işaretler. Görevi tek başına tamamlamaz.
+- Günlük liste bitince kart “Bugünün listesi bitti” mesajı verir.
+
+4.4 Su takip kartı
+- Ayrıntılı tasarım ve işlev için 8. bölümdeki “Su takibi” anlatımına bak.
+- Günlük su miktarı, hedef, dolan görsel bardak ve hızlı ekleme seçenekleri.
+
+4.5 Haftalık gün şeridi
+- Cam kart başlığı: “BU HAFTA”, sağda pazartesi-pazar tarih aralığı.
+- 7 sütunda gün kısaltması ve tarih; tamamlanmış gün sıcak renkle, bugün beyaz
+  halka/ışıma ile vurgulanır. Kayıt olan güne dokununca kaç görev yapıldığı
+  bildirimi çıkar. Gelecek günler devre dışıdır.
+
+4.6 Dört istatistik kutusu
+- Toplam XP (yıldız çizgi ikonu)
+- Seri (alev çizgi ikonu)
+- Tamamlanan görev adedi (tik ikonu)
+- Aktif gün adedi (takvim ikonu)
+- Koyu tabanlı, altından mavi parlayan, ince mavi alt çizgili kartlar.
+
+4.7 Seviye kartı
+- “SEVİYEN”, mevcut unvan, küçük yıldız işareti.
+- Bir sonraki seviyeye ilerleme barı ve gereken XP.
+- Unvan eşikleri: Başlangıç 0, Bronz 80, Gümüş 240, Altın 500, Platin 900,
+  Elmas 1500, Ascendant 2500 XP.
+
+4.8 Bugünün görevleri
+- Başlık etiketi “BUGÜNÜN LİSTESİ”, başlık “Görevler”, sayaç 0/5.
+- İçerik açık şeftali/krem bir zaman çizelgesi kartı. Her satırın solunda
+  dairesel onay düğmesi, ortada kalın görev adı ve kısa açıklaması, sağda XP.
+  Satırlar dikey ince çizgiyle bağlanır. Tamamlanan adım turuncu tik/soluk metin
+  olur. Dokununca tamamlanır veya tekrar dokununca geri alınır.
+- Varsayılan 5 görev ve XP:
+  1. “SPF 50’yi atlama” — “Leke ve yorgun cildin bir numaralı sebebi. Sabahın
+     son adımı.” — 15 XP.
+  2. “2 dk yüz masajı yap” — “Hafif dokunuşlarla sabah şişliğini indir.” — 15 XP.
+  3. “20 dk yürü” — “Asansörü bırak, merdiveni seç; günü hareket ettir.” — 20 XP.
+  4. “Duruşu sıfırla” — “Chin tuck + göğüs açma; 1 dakika, sonra sandalyeye dön.”
+     — 10 XP.
+  5. “Bir sohbet aç” — “Selam ver ya da açık uçlu bir soru sor; kısa tut.” — 15 XP.
+- Altında: “Bir görev kaçtı mı? Boş ver. Yarın yeni gün, yeni seri.”
+
+4.9 Gizlilik kartı
+- Kilit çizgi ikonu; “Hesap yok, bulut yok.”
+- “XP, seri ve günlükler bu cihazda kalır. Hiçbir şey yüklenmez.”
+- Bu vaat mevcut uygulama için doğrudur; uygulama hesap veya sunucu kullanmaz.
+
+======================================================================
+5. RUTİN — KİŞİSEL BAKIM VE ÜRÜNLER
+======================================================================
+
+Ekran girişi:
+- Etiket: “KİŞİSEL PLANIN”.
+- Büyük başlık: “Abartma. / Her gün.”
+- Açıklama: “Bakım, saç, duruş, konuşma ve stil tek planda. Hepsini aynı anda
+  yapma; sıradakini yap, devam et.”
+
+5.1 Bugünün rutini
+- Açık krem/şeftali bir zaman çizelgesi kartı.
+- “BUGÜN · 19 ADIM”, “Bugünün rutini”, sağda 0/19 sayaç.
+- Açıklama: “Ürünlerin adıyla sabah, gün içi ve akşam. ‘Öneri’ yazanlar
+  dolabında yok; tek tek, 2–4 hafta arayla ekle.”
+- Her adımda işaret kutusu, ürün/araç satırı, başlık, nasıl uygulanacağı ve varsa
+  dikkat uyarısı yer alır. Üstteki ilerleme barı ve sayaç işaretlemeyle değişir.
+  Kayıt günlük tutulur ve cihazda saklanır. Rutinin kontrol işaretleri XP vermez.
+
+Mevcut sabah adımları:
+1. Diş & ağız bakımı — Diş fırçası + dil temizleyici. Kahvaltıdan sonra 2 dk
+   fırçalama ve dil temizliği; diş ipi akşam.
+2. Yüz temizleme — Öneri: nazik yüz temizleyici. Ilık su, 30–60 sn hafif masaj,
+   ovmadan kurutma; fotoğrafta temizleyici görünmediği notu.
+3. Tonik — Turkuaz sprey/tonik (“Solutions for…” etiketi). Temiz cilde 2–3
+   püskürtme veya pamuk; yanma/kızarıklıkta bırakma.
+4. C vitamini (opsiyonel) — Öneri: C vitamini serumu. Temizleme/tonik sonrası,
+   nemlendiriciden önce 2–3 damla; hassas ciltte haftada 2–3 günle başlama.
+   Yanma, kızarıklık veya pullanmada bırak; başka aktiflerle aynı anda başlatma.
+5. Nemlendirme — Neutrogena Besleyici Bakım Kremi. İnce kat; T bölgesi
+   parlıyorsa az kullan. Ağır gelirse hafif jel/krem önerisi.
+6. Güneş koruma — Öneri: Garnier BHA + Niasinamid SPF50+. Yüze iki parmak
+   miktar; boyun/kulakları da unutma. Ürün BHA içerdiğinden dikkatli başlama;
+   tahrişte bırak ve aynı anda başka aktif ekleme.
+7. Saç şekillendirme & uç bakımı — Baby Face Mat Tutuş / Red One Clay Wax +
+   Elseve yağ; Sea & Surf Wax, Sea Salt spreyi, Morfose/Gummy spreyi ve tarak/
+   saç kesme makinesi için kullanım notları. Elseve yağı yalnızca uçlara az
+   miktarda. Tuz spreyi ve wax haftada 1–2 günle sınırlandırılır.
+8. Tıraş & sakal — Philips OneBlade QP1425/10, Acura, 5’i 1 arada set; vücutta
+   Braun BodyGroomer 3. Hafif açı ve düşük basınç, koruyucu başlık, tahrişte ara
+   verme ve su geçirmezlik özelliğini kontrol etme uyarıları.
+9. Koku & ter — Rexona Men Active, parfüm, Axe body spray; Sante/Vellei etiketi
+   net olmayan ürünler. Tam kurulanma, parfümü 2–3 fısla sınırlama, terli
+   kıyafeti değiştirme.
+
+Gün içi adımları:
+10. Sakız & çene molası — 5–10 dk şekersiz sakız. Sürekli veya sert sakız yok;
+    çene eklemi ağrısı, klik ya da baş ağrısında bırak/kısalt.
+11. Duruş sıfırlama — 5 dk; chin tuck 2×10, kapı eşiğinde göğüs açma 30 sn,
+    duvarda duruş ve nefes. Ağrı/uyuşmada zorlamama.
+12. Yüz & boyun egzersizleri — 1–2 dk hafif aç-kapa/esnetme. Yüz şekli veya
+    kemik yapısında mucize değişim vaat edilmediği not edilir.
+13. Yürüyüş & su — 10–20 dk yürüyüş ve gün içi su hatırlatması.
+
+Akşam adımları:
+14. Diş & ağız bakımı — 2 dk fırçalama, dil temizliği ve diş ipi.
+15. Yüz temizleme — Öneri: nazik temizleyici. Günün ter, toz ve SPF kalıntısını
+    çıkar; havluyla ovmadan kurula.
+16. Aktif günü (haftada 2–3) — Salisilik asit %2 / retinol (varsa), tamamen kuru
+    cilde ince kat. Aynı gün başka aktif kullanmama; tahrişte bırakma; gerekli
+    durumlarda sağlık uzmanına danışma uyarısı.
+17. Nemlendirme — Neutrogena Besleyici Bakım Kremi; ince kat, tahrişte bırak.
+18. Dudak bakımı — Vaseline Blue Seal; gündüz için SPF’li balm önerisi.
+19. Saç yıkama & bakım — Vichy Dercos şampuan + Gummy jel; haftada 2–3 kez
+    saç derisine hafif masajla şampuan, nemli saça jel/Morfose bukle kremi,
+    Venüs ürününü kendi etiketine göre kullan. Tırnakla masaj yok; tahrişte ara.
+
+Sağlık ve doğruluk notu: Bu rutin genel bakım önerisidir, dermatolojik reçete
+veya doktor tavsiyesi değildir. Cilt ürünlerinin etiketleri/kişisel toleransı
+kontrol edilmelidir. Önceki fotoğraftan ürün etiketleri tam okunamadıysa ürün
+adı “yaklaşık/etiketi net değil” olarak işaretlenmelidir; kesin tanımlanmış gibi
+gösterilmemelidir. Özellikle SPF/BHA ve retinoid önerilerinde ürün içeriği ve
+kişisel hassasiyet dikkatle doğrulanmalıdır.
+
+5.2 Dört kişisel plan kartı
+- “Cilt rutini” / HER GÜN: “Cildin genel olarak temiz, sadece T bölgesi hafif
+  parlıyor. Sertçe kurutma; nazik temizle, hafif nemlendir, gündüz SPF’yi atlama.”
+  Etiketler: Karma cilt, Hafif nemlendirici, SPF 30+.
+- “Yoğun kıvırcık saç” / SAÇINA GÖRE: “Buklelerin nemliyken şekil alır, kuru hâlde
+  kabarır. Az ürün, hafif jel, düşük ısı; kuru saçta taramayı bırak.” Etiketler:
+  Leave-in, Hafif jel, Düşük ısı difüzör, Saç derisi masajı.
+- “Hareket & duruş” / HAFTALIK: kısa yürüyüş/kuvvet, günde 5 dk duruş, düzenlilik.
+- “Kesim, bakım & stil” / KUAFÖRE GÖSTER: oval-hafif uzun yüz için üstte orta
+  hacim, low/mid taper ve öne/yanlara bukle katlarını kuaförle konuşma; temiz ve
+  bedene uygun giyinme.
+- Sayfa sonu notu: “Puan yok, teşhis yok. Kemik yapını egzersizle değiştirdiğini
+  söyleyenlere de temkinli yaklaş.”
+
+5.3 Elindeki ürünler / dolap
+Kart başlığı “Dolabındakiler”; açıklama fotoğraf ve ekran görüntüsünden okunan
+ürünlerin listesi olduğunu, bazı etiketlerin net olmayabileceğini belirtir.
+Ürünler kategorilere ayrılmış chip/küçük etiketler şeklindedir:
+
+Saç:
+- Urban Care 4 Biotin Caffeine saç derisi bakım kremi
+- Urban Care Style multi-purpose sea salt texture sprey
+- L’Oréal Elseve Mucizevi 10’u 1 arada yağ
+- Red One Clay Wax
+- Red One Sea & Surf Wax
+- Gummy saç jeli
+- Gummy saç spreyi (turkuaz şişe)
+- Morfose saç spreyi
+- Baby Face Doğal Mat Güçlü Tutuş (saç şekillendirici)
+- Vichy Dercos saç bakım şampuanı
+- Venüs saç bakım ürünü (kutu; etiket net değil)
+
+Cilt:
+- Neutrogena Besleyici Bakım Kremi
+- Turkuaz sprey/tonik (şişede “Solutions for…” yazıyor)
+- Gummy bakım ürünü (küçük turkuaz şişe)
+
+Dudak & el:
+- Vaseline Blue Seal (dudak/el)
+
+Koku & ter:
+- Rexona Men Active antiperspirant
+- Axe/Lynx body spray
+- Altın ve ahşap kapaklı şişelerdeki parfümler
+- Sante bakım ürünü (altın şişe)
+- Vellei Original (etiket net değil)
+
+Tıraş & bakım araçları:
+- Philips OneBlade QP1425/10 yüz hibrit tıraş makinesi
+- Braun BodyGroomer 3 BG 3340 vücut bakım seti
+- Acura tıraş makinesi (2 yıl garanti bilgisi)
+- Siyah 5’i 1 arada tıraş/bakım seti
+- Tarak ve saç kesme makinesi
+
+Aday:
+- Kullanıcı görselinden not edilen Garnier Saf ve Temiz BHA + Niasinamid Yüz
+  Güneş Kremi Görünmez Mat Doku SPF50+; yaklaşık fiyat 359 TL olarak
+  aktarılmıştır. Fiyat ve stok zamanla değişebilir; güncel olduğu garanti edilmez.
+
+5.4 Sıradakiler / alışveriş listesi
+- Başlık “Sıradakiler”; profil cildi, hassasiyeti, saç tipini ve bütçeyi kullanarak
+  eksik ürün türlerini ve örnek marka/ürünleri gösterir.
+- Bütçe seçimi üç hap buton: Ekonomik / Orta / Rahat.
+- Bütçe değişince aynı ürün kategorilerindeki örnekler değişir; tercih cihazda
+  saklanır. Markaların reklam/tek seçenek olmadığı, benzer ürünün de uygun olduğu
+  açıklanır.
+- Öncelikler: nazik yüz temizleyici; C vitamini serumu (opsiyonel); hafif/mat
+  SPF50; hafif nemlendirici; salisilik asit/retinol gibi aktif bakım (opsiyonel);
+  saç tipine göre leave-in/bukle kremi; bukle saçta geniş dişli tarak; SPF’li
+  dudak balmı; var olan makineler için yedek bıçak/başlık; saç şekillendirme
+  ürünlerinin bitince alınabilecek benzerleri.
+- Her öneri kartında sıralama numarası, kategori etiketi, ürün türü başlığı,
+  neden önerildiği, varsa kullanıcının gönderdiği ürün adayına ilişkin not,
+  “NASIL KULLANILIR” açıklaması, seçili bütçeye göre örnek ürünler, diğer bütçe
+  alternatifleri ve varsa dikkat uyarısı bulunur.
+- Aşamalı ekleme planı: 1. hafta temel temizleyici/SPF; 2–3. hafta cilt tepkisini
+  izle ve yeni ürün ekleme; 4. hafta nemlendirici/saç leave-in’i sırayla ekle;
+  6. hafta ve sonrası aktifleri toleransa göre düşün.
+- SPF, aktif içerik, cilt hassasiyeti, tahriş ve saç ürünlerinin kurutma ihtimali
+  için uyarılar bulunur. Fiyatlar ve içerikler ürün etiketinden kontrol edilmeli.
+
+======================================================================
+6. GLOW-UP — REHBER KÜTÜPHANESİ
+======================================================================
+
+Ekran girişi:
+- Etiket: “GLOW-UP REHBERİ”.
+- Başlık: “Bakımlı görünmek / şans değil.”
+- Açıklama: “36 rehber; işe yarayan, abartısız şeyler. Neyi yapacağını, neden
+  fark edeceğini ve nerede duracağını yazdık. Ürün pazarlaması yok.”
+
+Üst kısımda kullanıcı profiline göre seçilmiş tek bir öneri kartı bulunur.
+“ SANA GÖRE” etiketi, rehber başlığı, bir cümlelik vurucu kanca, kategori ve
+“Rehberi aç ↗” butonu bulunur. Buton ilgili rehberi listede açıp ona kaydırır.
+Hemen altında Akademi Takibi kartı (10. bölüm).
+
+Filtre çipleri yatay kaydırılabilir: Tümü, Looksmaxing, Egzersiz, Lenf & masaj,
+Appeal maxxing, Konuşma, Stil & bakım. Seçilen çip açık lavanta zeminlidir.
+
+Rehber listesi: Bir büyük cam panelde ayraçlarla ayrılmış disclosure/accordion
+satırları. Her satırda başlık, alt başlık/hook, tamamlanma sayacı (ör. 0/5) ve
+chevron vardır. Aynı anda bir rehber açılır. Satır açılınca içerik tek rehber
+alanı içinde görünür: kategori/etiketler, özet, “NEDEN FARK EDER”, “NASIL YAPILIR”,
+“Dokun, işaretle”, 5 adım, “KISA YOL”, gerektiğinde dikkat uyarısı. Adım satırına
+dokunmak 01–05 numaralı çemberi tik yapar; tamamlanma cihazda saklanır. Dönme
+animasyonu veya dairesel yükleme göstergesi yoktur. Tamamlanan adımlar yeşil tik
+ve soluk metinle ayırt edilir. Rehber tamamlanınca “Tamam” görünür.
+
+36 rehber, her birinde özet, neden açıklaması, beş adım, kısa ipucu ve gerekiyorsa
+uyarı içerecek biçimde altı kategoriye dağıtılmıştır:
+
+LOOKSMAXING (7):
+1. Temel çerçeve: temiz, düzenli, sağlıklı
+2. Cilt: en güçlü looksmaxing adımı
+3. Çene hattı: duruş ve alışkanlıklar
+4. Saçın yüzüne yakışması
+5. Göz altı ve sabah şişliği
+6. Detaylar: kaş, dudak, sakal, diş
+7. Koku ve ter
+
+EGZERSİZ (5):
+8. Duruş sıfırlama (5 dk)
+9. Haftalık kuvvet temeli
+10. Yürüyüş ve adım alışkanlığı
+11. Yüz ve boyun hareketleri
+12. Esneklik ve mobilite
+
+LENF & MASAJ (5):
+13. Sabah yüz masajı (2 dk)
+14. Gua sha ile nazik akış
+15. Boyun ve omuz gerginliği
+16. Saç derisi masajı
+17. Soğuk kaşık & sabah şişliği
+
+APPEAL MAXXING (7):
+18. Özgüven bir duruşla başlar
+19. Beden dili
+20. Ses, ton ve konuşma hızı
+21. Bakımlı ve temiz görünmek
+22. Giyimde appeal
+23. İlgi ve merak
+24. Mizah ve hafiflik
+
+KONUŞMA (7):
+25. Sohbeti başlatmak
+26. Aktif dinleme
+27. Samimi iltifat
+28. Flört ve ilgi
+29. Mesajlaşma
+30. Kızlar neye ilgi duyar?
+31. Reddedilme ve zarafet
+
+STİL & BAKIM (5):
+32. Kıyafet bedene otursun
+33. Renk paleti
+34. Temel gardırop
+35. Bakım rutini (stilin tamamlayıcısı)
+36. Akıllı alışveriş
+
+Örnek konu anlatımı: saçta low/mid taper ve orta hacim, kıvırcık saçın nemliyken
+şekillendirilmesi; SPF ve sade cilt rutini; çene hattında gerçekçi beklenti ve
+postür; hafif yüz/lenf masajı; kısa kuvvet planı; açık duruş, doğal göz teması,
+ses temposu; aktif dinleme, samimi iltifat, flörtte karşılıklılık ve hayır
+cevabına saygı; bedene uyan giyim, renk paleti, az parçayla kombin.
+
+Tıbbi/güvenlik dili: masaj tıbbi tedavi değildir; ağrı, enfeksiyon, şişlik,
+tahriş veya cilt reaksiyonunda durma/uzmana danışma; yüz egzersizleri kemiği
+veya yağı mucizevi değiştirmez; çene eklemi şikâyetinde zorlama yok; sosyal
+öneriler manipülasyon değil karşılıklılık ve sınırlara saygı üzerine kuruludur.
+Ekran sonundaki not: “Hepsi genel bakım ve iletişim önerisi; teşhis değil. Ağrı,
+ani şişlik, enfeksiyon veya cilt tepkisi olursa dur ve bir uzmana sor.”
+
+======================================================================
+7. PROFİL — BAŞLANGIÇ GÖZLEMİ VE SORULAR
+======================================================================
+
+Ekran girişi:
+- Etiket: “SANA ÖZEL PROFİL”.
+- Başlık: “Bu plan / sana göre.”
+- Açıklama önceki fotoğraflara göre başlangıç yapıldığını ve cevaplarla planın
+  kişiselleştirileceğini söyler.
+
+7.1 Başlangıç noktan kartı
+Başlık etiketi “ÖNCEKİ FOTOĞRAFLARDAN”; kart başlığı “Başlangıç noktan”.
+Üç gözlem bölümü:
+- YÜZ: “Oval, hafif uzun”; “Alın belirgin; çene hattı yumuşak”.
+- SAÇ: “Sık kıvırcık · yaklaşık 3A–3B”; “Yoğun; yanlar kısa, üst daha uzun”.
+- CİLT: “Genel olarak temiz”; “T bölgesinde hafif parlama; ara sıra küçük
+  kızarıklık”.
+Alt notta gür kaş, dolgun dudak ve profilden düz burun öne çıkan gözlemler
+olarak aktarılır; ışık/selfie açısının etkisi ve bunların ölçüm/teşhis değil
+fotoğrafa dayalı yaklaşık gözlem olduğu açıkça belirtilir.
+
+7.2 Profil formu
+Cevap seçenekleri iki sütunlu numaralı seçim kutuları şeklindedir. Seçili seçenek
+şeftali/turuncu gradyanla vurgulanır. Form üç konu başlığına ayrılır ve toplam
+11 soru içerir:
+01. Hangi alanlar seni rahatsız ediyor? Çoklu seçim: Cilt; Saç; Vücut & yağ
+    oranı; Duruş; Çene hattı; Stil & giyim; Özgüven; Konuşma & sosyallik.
+02. Asıl hedefin ne? Derli toplu görünmek; Cilt rutinini oturtmak; Saçımı daha iyi
+    şekillendirmek; Hareket ve duruş alışkanlığı; Kendi stilimi bulmak.
+03. Cildin sana ne diyor? Karma/T bölgesi parlıyor; Basit ve düzenli; Yağlı;
+    Kuru/hassas; Sivilce/tıkanmış gözenek; Leke görünümü.
+04. Saçın nasıl? Sık kıvırcık 3A–3B; Dalgalı; Düz; Emin değilim.
+05. Yüzün hangi şekle yakın? Oval/hafif uzun; Uzun; Yuvarlak; Kare; Kalp;
+    Elmas; Emin değilim.
+06. Cildin ne kadar hassas? Düşük; Orta; Yüksek/çabuk kızarır.
+07. Bakımda neresindesin? Yeni başlıyorum; Birkaç ürün kullanıyorum; Düzenli
+    rutinim var.
+08. Günde kaç dakikan var? 5 dakika; 10–15 dakika; 20 dakikadan fazla.
+09. Yaş aralığın? 18 altı; 18–24; 25–34; 35+.
+10. Hangi tarz daha çok sen? Minimal; Smart casual; Sokak & spor; Klasik.
+11. Kalabalıkta nasılsın? Çekingen; Ortalama; Rahat/girişken.
+
+Buton: “Planı bana göre kur ↗”. Form gönderildiğinde seçimler bu cihazda
+kaydedilir; profil öneri kartı, rehber seçimi ve ürün önerileri güncellenir.
+
+7.3 Sana özel başlangıç kartı
+- Üst etiket “SANA ÖZEL BAŞLANGIÇ”.
+- Form kaydedilmeden önce: “Bir odağını seç”; “Kaydet; öneriler burada belirsin.”
+- Kaydedildikten sonra profilin hedefleri, ayırabildiği zaman, cilt hassasiyeti,
+sosyal rahatlığı ve giyim tercihine göre birkaç numaralı metin önerisi görünür.
+- Örnek cilt: nazik temizle, nemlendir, SPF; yeniyi tek tek ekle.
+- Örnek saç: nemliyken az leave-in, hafif jel, düşük ısı.
+- Örnek duruş/fitness: kısa yürüyüş ve uygun seviyede kuvvet.
+- Örnek iletişim: açık uçlu soru, aktif dinleme, karşılıklılık.
+- Alt not: “Tavsiye, teşhis değil.”
+
+======================================================================
+8. SU TAKİBİ — GÖRSEL VE HESAPLAMA
+======================================================================
+
+Su kartı ana ekranın içindedir. Koyu cam kart, sağ üstte bulanık mavi ışık,
+“SU TAKİBİ” etiketi ve “Bugünün suyu” başlığı kullanılır. Sağ üst rozet yüzdeyi
+gösterir.
+
+Ortada büyük, yarı saydam SVG bardak: dış hat ve parlama çizgisi var; içindeki
+mavi sıvı toplam tüketim yüzdesine göre yükselir. İki yatay dalga farklı yönlerde
+sürekli kayar. Bardağın arkasında mavi parlayan halo yavaşça nefes alır. Sıvı
+seviyesi ekleme/çıkarma sonrası geçiş animasyonuyla değişir.
+
+Bardağın yanında toplam tüketim / hedef (ör. “0 ml / 2 L”), kalan miktar (“… kaldı”)
+ve hedef dolunca “Hedef tamam” yazısı görünür. Hedef aşılırsa aşan miktarı yazar.
+
+Altında 4 küçük şişe/bardak kilometre taşı: varsayılan 2 L hedefte 500 ml, 1 L,
+1,5 L, 2 L. Hedef değiştiğinde kilometre taşı miktarları seçilen hedefin %25,
+%50, %75 ve %100’üne göre otomatik değişir. Ulaşılan minyatür şişe mavi parlar,
+dolu görünür ve beyaz tik alır.
+
+Hızlı ekleme butonları dört kolon:
+- Bardak +250 ml
+- Şişe +500 ml
+- 1 L +1000 ml
+- 1,5 L +1500 ml
+Dokununca miktar toplamına eklenir; toplam, yüzde, sıvı yüksekliği, kalan ve
+kilometre taşları anında yeniden hesaplanır.
+
+İkincil metin butonları:
+- “Son ekleneni geri al”: en son kaydedilmiş tüketim girdisini listeden çıkarır.
+- “Bugünü sıfırla”: onay penceresi olmadan bugünkü su girişlerini temizler.
+İkisi de bugün su kaydı yoksa devre dışıdır.
+
+Hedef seçimi satırı: 1,5 L, 2 L, 2,5 L, 3 L. Seçili hedef mavi kenarlık/ışıma
+alır. Varsayılan hedef 2 L’dir.
+
+Kilo tahmini:
+- Sayı girişi “Kilon (kg)” (30–220 kg sınırı), varsayılan örnek placeholder 70.
+- “Önerilen hedef” alanında anlık sonuç.
+- Hesap: kilo × 35 ml; sonuç en yakın 250 ml’ye yuvarlanır, en az 1500 ml,
+en fazla 4000 ml olacak şekilde sınırlandırılır.
+- “Hedefi uygula” düğmesi öneriyi günlük hedef yapar ve kiloyu cihazda saklar.
+- Alt uyarı: “kg × 35 ml; sıcak hava ve sporda ihtiyaç artabilir. Bu genel bir
+tahmindir.” Bu değer tıbbi tavsiye veya herkes için kesin su gereksinimi değildir.
+
+Su girişleri her tarih için ayrı listede cihazda saklanır; gün değişince bugünün
+kartı yeni tarih anahtarını gösterir. Tüm su verisi sıfırlama işlemiyle temizlenir.
+
+======================================================================
+9. İLERLEME — TAKVİM, XP VE GRAFİKLER
+======================================================================
+
+Ekran girişi:
+- Etiket “İZİN KALIYOR”.
+- Başlık “Ne yaptığın / burada.”
+- Açıklama “Her şey cihazında kalır. Kimseyle yarışmıyorsun; tek rakibin dünkü
+  sen.”
+
+9.1 Büyük XP kartı
+Cam kart; solda “TOPLAM XP”, iri sayı ve XP etiketi, seviye adı. Sağda dairesel
+SVG ilerleme halkası içinde yüzde ve “sonraki” etiketi. Halkanın sayısı gelecek
+XP seviyesine göre ilerlemeyi gösterir. Yüzde metni halka içinde küçük tutulur;
+yatayda dışarı taşmaması gerekir.
+
+9.2 Dört özet istatistiği
+Tamam görevler, aktif gün, seri ve bu hafta. Ana ekrandaki mavi ışıklı kartlarla
+aynı görsel sistem.
+
+9.3 Aylık iz takvimi
+- Açık buz mavisi / beyazımsı cam kart; başlık “AYLIK İZ” ve seçilen ay/yıl.
+- Sol/sağ küçük kare-oval ok düğmeleri ile önceki/sonraki ay. Gelecek aya geçiş
+  engellenir.
+- Pzt–Paz başlıklı 7 kolonlu aylık grid.
+- Günler kareye yakın, yuvarlatılmış açık zeminli butonlar. Geçmiş etkinlik
+  seviyesi 1–3 farklı lavanta/mavi doygunluğunda; bugünün günü koyu arka planla
+  seçilir; gelecek tarihler soluk ve devre dışıdır. Boş ilk/son grid hücreleri
+  görünmez.
+- Gün hücresine dokununca “tarih · X görev tamamlandı” veya “kayıtlı görev yok”
+bildirimi çıkar.
+- Alt lejant: “Tamamlanan gün”; sağda ay içindeki aktif gün adedi.
+- Bu takvim, uygulamada saklanan görev tamamlama geçmişini gösterir. Henüz 30
+  günlük challenge planı, haftalık kilometre taşları veya dinlenme günü takvimi
+  değildir.
+
+9.4 Kilometre taşları
+Açık şeftali zaman çizelgesi kartı. “SEVİYELER”, “Kilometre taşların”. Her rütbe
+satırında daire, isim, durum metni ve XP eşiği. Kazanılanlar tikli/renkli,
+mevcut seviye vurgulu, gelecek seviyeler soluk ve kaç XP kaldığını gösterir.
+
+9.5 Nabız grafiği
+Cam kart başlığı “SON 7 GÜN”, “Nabız”, sağda son haftanın toplam görev sayısı.
+7 sütun bar; gün adları altında, bar yüksekliği o gün biten 5 görevden kaçına
+göre değişir. Bugünün çubuğu daha parlak mavi/lavanta. Günlük aktivite kaydını
+özetler; sağlık, uyku veya fiziksel performans ölçmez.
+
+9.6 Sıfırdan başla
+Alt kısımda sade altı çizili “Sıfırdan başla” metin butonu. Önce tarayıcı onayı
+sorar: XP, görevler, rutin, profil ve diğer uygulama ilerlemesi sıfırlanır mı?
+Kullanıcı onaylarsa cihazdaki uygulama durumu başlangıca döner.
+
+======================================================================
+10. AKADEMİ — MİKRO EĞİTİMLER
+======================================================================
+
+Menüde Akademi ayrı sayfadır. Giriş başlığı: “Kendini / eğit.” Açıklama 8
+başlığı sayar ve her eğitimde yalnızca şu dört bölümü vaat eder:
+1) Konu anlatımı
+2) Gerçek hayat örnekleri
+3) Uygulama egzersizi
+4) Kısa test
+
+Eğitim sayfasında kart listesi vardır; her kartta iki haneli sıra, durum, isim,
+alt başlık ve sağa bakan çizgi ok bulunur. Renkler modüle göre değişir.
+
+Mevcut 8 eğitim:
+1. Mentality — Öz disiplin, özgüven, duygusal kontrol.
+2. Communication — Etkili konuşma, ses tonu, kendini ifade etme.
+3. Social Intelligence — Beden dili, sosyal farkındalık, insanlarla iletişim.
+4. Intelligence — Analitik düşünme, gözlem, stratejik karar verme.
+5. Character — Sorumluluk, kararlılık, güvenilirlik.
+6. Daily Habits — Günlük alışkanlıklar, görevler, seri ve XP sistemi.
+7. Grooming — Cilt, saç, ağız bakımı, hijyen ve kişisel bakım takibi.
+8. Style — Kıyafet kombinleri, saç modelleri, renk uyumu ve aksesuar.
+
+Her eğitimin kartına basınca ayrıntı görünümü açılır. Üstte “← Tüm eğitimler”
+geri butonu; başlık, durum rozeti (“Devam ediyor”/“Tamamlandı”), giriş metni.
+Ardından dört bölüm sıra numarasıyla gelir:
+- “01 · KONU ANLATIMI”: birden fazla açıklayıcı paragraf + maddeli temel noktalar.
+- “02 · GERÇEK HAYAT ÖRNEKLERİ”: senaryo başlığı ve pratik açıklama kartları.
+- “03 · UYGULAMA EGZERSİZİ”: kullanıcıdan somut bir uygulama ister; ipucu ve
+  örnek metin, kişisel metin alanı ve “Yazdıkların yalnızca bu cihazda kalır”
+  mesajı. Yazı cihazda saklanır.
+- “04 · KISA TEST”: 3 çoktan seçmeli soru; üç seçenek butonu; seçince doğru/yanlış
+  görünümü ve açıklama. Tüm sorular doğru cevaplanınca eğitim tamamlanır ve
+  sayaç/takip güncellenir. Yanlış cevap yeniden denenebilir.
+
+Önemli mevcut davranış: Eğitimin tamamlanması test sorularının hepsini doğru
+seçmeye bağlıdır; yazılı egzersiz zorunlu olarak kontrol edilmez. Eğitim durumu
+ve egzersiz metinleri cihazda tutulur. Akademi ekranında üstte toplam tamamlanan
+sayısı, bir sonraki eğitim adı ve ilerleme çubuğu vardır.
+
+Glow-up sayfasındaki Akademi Takibi kartında 8 satır, 0/8 gibi sayaç, bar ve
+başlanmadı/tamamlandı durumları görünür. Satıra dokununca Akademi sekmesine
+geçip ilgili eğitimi açar.
+
+======================================================================
+11. TOAST, BUTONLAR VE MİKRO ETKİLEŞİMLER
+======================================================================
+
+Toast: ekranın alt tarafında kısa süre görünen, ince lavanta konturlu koyu hap.
+Örnek: “+15 XP · Tamam”, “Görev geri alındı.”, “Plan sana göre güncellendi.”,
+“Bugünün rutini tamam ✦”, “Son ekleme geri alındı.”, “Hedef 2,5 L”.
+
+Butonlar:
+- Birincil aksiyonlar geniş ve yüksek, yuvarlak köşeli koyu gradyan; açık yazı;
+  aktifken hafif küçülür.
+- Seçenek/filtre butonları hap biçimli; normalde saydam kontur, seçiliyken
+  açık lavanta veya turuncu dolgu.
+- Takvim okları 32 px kareye yakın yuvarlak dikdörtgen, ince kontur ve SVG ok.
+- Alt gezinme ikonları 19 px çizgi SVG; aktif ikon arkasında lavanta kapsül.
+- Adım/tamamla kontrolleri dairesel; tamamlandığında check görünür.
+- Klavye ile erişimde belirgin lavanta focus halkası vardır.
+
+======================================================================
+12. GİZLİLİK, VERİ MODELİ VE TEKNİK GERÇEKLER
+======================================================================
+
+Kaynakların rolü:
+- index.html: sayfa yapısı, başlıklar, ana içerik kapsayıcıları ve alt menü.
+- styles.css: renkler, tipografi, responsive yerleşim, kartlar, geçişler.
+- app.js: görevler, XP, rutin, profil soruları, takvim, uygulama durumu,
+  yönlendirme, PWA kurulumu ve veri kaydı.
+- react-ui.js: React ile çizilen Glow-up, rutin, ürünler, su takip ve Akademi UI.
+- guides.js: 36 glow-up rehberinin yazı içeriği.
+- products.js: ürün dolabı, öneriler, bütçe ve aşamalı alışveriş planı.
+- academy.js: sekiz akademi eğitim içeriği, örnekleri, egzersizleri ve testleri.
+- vendor/: yerel React, ReactDOM ve htm dosyaları. Uygulama htm kullanır; JSX
+  derleme adımı yoktur.
+- manifest.webmanifest ve sw.js: PWA bilgisi ve çevrimdışı kabuk önbelleği.
+
+Tüm kullanıcı durumunun ana saklama yeri localStorage anahtarı:
+“ascend-glow-state-v1”. Saklanan başlıca bilgiler: XP, seri, son aktif gün,
+görev tamamlanma tarihçesi, rehber adım ilerlemeleri, rutin işaretlemeleri,
+günlük su giriş listeleri, su hedefi ve kilo, Akademi tamamlamaları, egzersiz
+notları, seçilmiş ürün bütçesi ve profil cevapları.
+
+Hesap yok, sunucu yok, veritabanı yok, gerçek yapay zekâ API’si yok. Başka
+cihazla otomatik senkronizasyon yok. Tarayıcı verisi silinirse ilerleme kaybolur.
+Hassas fotoğraflar uygulamaya yüklenmiyor veya sunucuya gönderilmiyor; yüz
+fotoğrafı analizi mevcut çalışan bir özellik değildir.
+
+Erişilebilirlik: ekran okuyucu için aria-label ve canlı durum bölgeleri; ikonlarda
+aria-hidden; düğmelerde erişilebilir ad; odak görünümü; gizli ekranlar hidden.
+
+======================================================================
+13. YOL HARİTASI — VAR OLAN VE HENÜZ OLMAYANLAR
+======================================================================
+
+Kullanıcının tanımladığı ürün yönü üç aşamalıdır:
+
+AŞAMA 1 — PLATFORMUN ÇALIŞMASINI SAĞLAYAN TEMEL
+Dashboard + Routine + AI Coach + Progress + Profil.
+Bugün/dashboard, rutin, ilerleme ve profil ekranları mevcut. AI Coach henüz
+mevcut değildir; ana sayfada kişisel profile, bugünkü rutin, su tüketimi ve
+bitmiş görevlere bakarak tek bir açıklanabilir sonraki adım sunması hedeflenir.
+Başlangıçta kurallarla çalışabilir, gerçek AI opsiyonel olmalı ve veri cihazda
+kalmalıdır.
+
+AŞAMA 2 — AYRIŞTIRICI ÖZELLİKLER
+AI Analysis + The Lab + Product Scanner + Academy.
+Academy ekranı mevcut ve 8 eğitim içerir. Ancak roadmap sistemi “Add an Academy
+with micro-lessons” maddesini hâlâ beklemede işaretliyor; proje roadmap durumu
+ile mevcut uygulama içeriği senkronize değildir.
+AI Analysis: isteğe bağlı, cihaz üzerinde yüz bölgesi rehberi; kaş/göz/burun/
+dudak/çene gibi görünen alanları işaretleyip temkinli bakım önerisi; puan ve tanı
+verilmez, fotoğraf ve analiz silinebilir. Henüz yapılmadı.
+The Lab: 1–2 haftalık, tek rutin değişikliği deneyi; günlük kısa not, duraklatma/
+bitirme ve önce-sonra özeti. Yerel ve silinebilir olmalı. Henüz yapılmadı.
+Product Scanner: barkod veya içerik etiketini cihazda tarama, profil ve hassasiyet
+ile eşleştirme, temkinli açıklama ve tarafsız alternatifler. Fotoğraf cihazdan
+çıkmamalı. Henüz yapılmadı.
+
+AŞAMA 3 — TOPLULUK VE DERİNLEŞME
+Community + XP + Achievements + Calendar + Gelişmiş AI.
+XP ve mevcut basit aylık aktivite takvimi uygulamada var. Özel rozet rafı, 30 gün
+challenge takvimi, haftalık topluluk panosu ve gelişmiş AI henüz tamamlanmış
+özellikler değildir. 30 günlük challenge görevi; seçilebilir 30 günlük plan,
+haftalık kilometre taşları, dinlenme günleri, tamamlama geçmişi, duraklatma veya
+yeniden başlatma ve XP kaybetmeme olmalıdır. Rozetler cihazda kalmalı, herkese
+ait skor veya baskı bildirimleri olmamalıdır. Topluluk isteğe bağlı/anonim olmalı;
+hesap, fotoğraf veya kişisel bilgi istememeli, ayrılınca katkıyı silmelidir.
+
+Roadmap’te şu an gösterilen kayıtlar:
+- Özel ilerleme fotoğraf günlüğü — bekliyor.
+- İsteğe bağlı yüz haritası analizi — bekliyor.
+- Profilime göre ürün eşleştirme — roadmap kayıtlarında tamamlandı; ürün
+  öneri bölümü uygulamada mevcut.
+- 30 günlük glow-up challenge — bekliyor.
+- Günümü oluşturan AI Coach — bekliyor.
+- Tek değişiklikli The Lab deneyleri — bekliyor.
+- Ürün etiket/barkod tarayıcı — bekliyor.
+- Mikro dersli Akademi — yol haritası kaydında bekliyor olmasına rağmen ekranda
+  çalışan içerik var; roadmap tutarsızlığı not edilmelidir.
+- Özel başarı rozetleri — bekliyor.
+- İsteğe bağlı haftalık anonim topluluk panosu — bekliyor.
+
+“Vitrin/Mağaza” ve “Akış” gibi adlar geçmişte oluşturulan tanıtım dosyasında
+geçmiş olabilir; mevcut index.html alt menüsünde böyle ekranlar yoktur. Mevcut
+alt menü sadece Bugün, Rutin, Glow-up, Akademi, Profil, İlerleme içerir.
+
+======================================================================
+14. SONRAKİ YAPAY ZEKÂ İÇİN UYGULAMA TALİMATI
+======================================================================
+
+Ascend’i geliştirirken önce mevcut dosyaları ve davranışları kontrol et. Çalışan
+su takibini, kullanıcı ürün dolabını, 19 adımlı rutini, 36 rehberi, 8 akademi
+eğitimini ve mevcut yerel XP/takvim sistemini kaldırma. Görsel dili koruyup
+metinleri daha canlı, doğal ve kişiye özel yaz. Boş, şablon veya genel “daha iyi
+ol” önerileri verme; her tavsiye kullanıcının ne yapacağını, ne kadar süreceğini,
+nedenini, sıklığını, elindeki hangi ürünü/araçları kullanacağını ve ne zaman
+bırakması gerektiğini açıklasın.
+
+“Bana ürün öner” denirse önce kullanıcının elindeki ürünleri ve rutinini dikkate
+al; aynı işi gören yeni ürünleri gereksiz yere önermemelisin. Ürün etiketinden
+emin olunmayanları kesin adlandırma. Kişisel sağlık tavsiyelerini teşhis gibi
+sunma; masaj, su, yüz egzersizi veya kozmetik için kesin sonuç iddiası kurma.
+İletişim ve çekicilik içerikleri manipülasyona değil samimiyete, karşılıklılığa,
+sınırlara ve hayır cevabına saygıya dayansın.
+
+İstenen bir özellik gerçek uygulamada yoksa varmış gibi anlatma. Gerçek AI, yüz
+analizi, barkod tarama, community veya challenge ancak gerçekten geliştirilip
+test edildikten sonra “mevcut” olarak yazılmalıdır. Bu brief açıklama metnidir;
+siteyi yeniden inşa eden yapay zekâya teknik kod üretmesi gerektiği ayrı olarak
+söylenebilir, fakat bu dosyanın kendisi kod içermez.
+
+======================================================================
+BELGE SONU
+======================================================================
