@@ -228,7 +228,6 @@ function toggleQuest(id) {
   renderAll();
 }
 
-/* ---------- Daily screens ---------- */
 
 function renderSegments(done) {
   const wrap = document.getElementById('day-segments');
@@ -249,7 +248,7 @@ function renderQuests() {
     if (isNext) classes.push('is-next');
     return `<button class="${classes.join(' ')}" type="button" data-quest="${quest.id}" aria-pressed="${isDone}" aria-label="${isDone ? 'Görevi geri al' : 'Görevi tamamla'}: ${quest.title}">
       <span class="schedule-time">${quest.time}</span>
-      <span class="schedule-rail" aria-hidden="true"><span class="schedule-dot"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span></span>
+      <span class="schedule-dot" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span>
       <span class="schedule-copy">
         ${isNext ? '<span class="schedule-tag">SIRADAKİ</span>' : ''}
         <strong>${quest.title}</strong>
@@ -286,10 +285,10 @@ function renderWeekStrip() {
     if (isToday) classes.push('is-today');
     if (count > 0) classes.push('is-done');
     if (isFuture) classes.push('is-future');
-    const barHeight = Math.round((count / quests.length) * 42);
+    const barHeight = Math.round((count / quests.length) * 100);
     html += `<button class="${classes.join(' ')}" type="button" data-week-day="${key}" aria-label="${label} ${date.getDate()}: ${count} / ${quests.length} görev tamamlandı"${isFuture ? ' disabled' : ''}>
       <span class="week-day-label">${label}</span>
-      <span class="week-bar-track" aria-hidden="true"><i style="--activity-height:${barHeight}px"></i></span>
+      <span class="week-bar-track" aria-hidden="true"><i style="--activity-height:${barHeight}%"></i></span>
       <strong>${date.getDate()}</strong>
     </button>`;
   }
@@ -307,6 +306,18 @@ function renderWeekStrip() {
   });
 }
 
+function renderHeat() {
+  const now = new Date();
+  const start = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7) - 17 * 7);
+  const todayKey = dateKey(now);
+  document.getElementById('heat-grid').innerHTML = Array.from({ length: 126 }, (_, index) => {
+    const key = dateKey(new Date(start.getFullYear(), start.getMonth(), start.getDate() + index));
+    const count = Number(state.activityByDate[key]?.completed || 0);
+    const level = key > todayKey ? 'future' : Math.min(4, Math.ceil((count / quests.length) * 4));
+    return `<i class="heat-${level}"></i>`;
+  }).join('');
+}
+
 function renderHome() {
   const today = new Date();
   const done = getTodayDone();
@@ -321,12 +332,10 @@ function renderHome() {
   document.getElementById('tasks-count').textContent = `${doneCount} / ${quests.length} tamam`;
   document.getElementById('section-count').textContent = `${doneCount}/${quests.length}`;
   document.getElementById('daily-percent').textContent = `%${percent}`;
-  const dayMeter = document.getElementById('day-meter');
-  dayMeter.setAttribute('aria-label', `Günlük ilerleme yüzde ${percent}`);
-  setRing(document.getElementById('day-ring-fill'), percent);
   document.getElementById('rank-name').textContent = current.name;
-  document.getElementById('rank-next').textContent = next ? `${next.min - state.xp} XP sonraki seviyeye` : 'En üst seviye · kendi temponda';
-  document.getElementById('rank-bar-fill').style.width = `${getRankProgress()}%`;
+  document.getElementById('rank-next').textContent = next ? `${next.min - state.xp} XP sonraki seviyeye` : 'En üst seviye';
+  document.getElementById('rank-arc').style.strokeDasharray = `${getRankProgress()} 100`;
+  renderHeat();
   renderWeekStrip();
   renderQuests();
 }
@@ -361,7 +370,6 @@ function renderProgress() {
   renderMilestones();
 }
 
-/* ---------- Profile questions + recommendations ---------- */
 
 const questionnaire = [
   {
@@ -514,8 +522,8 @@ const questionnaire = [
 function renderProfileQuestions() {
   const container = document.getElementById('profile-questions');
   container.innerHTML = questionnaire.map((section) => `
-    <section class="form-section" aria-label="${section.heading}">
-      <div class="form-section-head"><span class="eyebrow muted">${section.eyebrow}</span><h2>${section.heading}</h2></div>
+    <details class="form-section card">
+      <summary><span class="eyebrow">${section.eyebrow}</span><strong>${section.heading}</strong></summary>
       ${section.questions.map((question) => `
         <fieldset class="question">
           <legend>
@@ -531,7 +539,7 @@ function renderProfileQuestions() {
               </label>`).join('')}
           </div>
         </fieldset>`).join('')}
-    </section>`).join('');
+    </details>`).join('');
 }
 
 function syncProfileInputs() {
@@ -662,7 +670,6 @@ function renderProfile() {
   showRecommendations(state.profile);
 }
 
-/* ---------- Glow-up guide ---------- */
 
 const categories = [
   { id: 'looksmaxing', label: 'Looksmaxing' },
@@ -676,8 +683,7 @@ const categories = [
 const categoryLabel = Object.fromEntries(categories.map((item) => [item.id, item.label]));
 
 const legacyGuides = [
-  /* Looksmaxing */
-  { id: 'lm-core', cat: 'looksmaxing', title: 'Temel çerçeve: temiz, düzenli, sağlıklı', summary: 'Looksmaxing’in en güvenilir kısmı bakım, uyku ve temiz görünüm. Karmaşık rutinlere gerek yok.', chips: ['Günlük', 'Temel'], steps: [
+    { id: 'lm-core', cat: 'looksmaxing', title: 'Temel çerçeve: temiz, düzenli, sağlıklı', summary: 'Looksmaxing’in en güvenilir kısmı bakım, uyku ve temiz görünüm. Karmaşık rutinlere gerek yok.', chips: ['Günlük', 'Temel'], steps: [
     'Her gün duş al; saçını ve vücudunu temiz tut.',
     'Dişlerini günde iki kez fırçala, dil temizliğini atlama.',
     'Tırnaklarını düzenli kes; ellerin ve ayakların temiz olsun.',
@@ -727,8 +733,7 @@ const legacyGuides = [
     'Koku alma duyun alıştığı için kendin fark etmeyebilirsin; yakınlarınla ara sıra kontrol et.'
   ] },
 
-  /* Egzersiz */
-  { id: 'ex-posture', cat: 'exercise', title: 'Duruş sıfırlama (5 dk)', summary: 'Baş-boyun ve omuz dizilimini düzeltmek, kalabalıkta ilk fark edilen şeylerden biridir.', chips: ['5 dk', 'Her gün'], steps: [
+    { id: 'ex-posture', cat: 'exercise', title: 'Duruş sıfırlama (5 dk)', summary: 'Baş-boyun ve omuz dizilimini düzeltmek, kalabalıkta ilk fark edilen şeylerden biridir.', chips: ['5 dk', 'Her gün'], steps: [
     'Chin tuck: çeneni geri al, 5 saniye tut, bırak; 10 tekrar × 2 set.',
     'Göğüs açma: kapı eşiğinde kollarını açıp 30 saniye tut; 2 set.',
     'Duvara sırtını ver, baş ve omuzlar duvarda 30 saniye dur.',
@@ -764,8 +769,7 @@ const legacyGuides = [
     'Ağrı değil, hafif gerginlik hissetmeyi hedefle.'
   ] },
 
-  /* Lenf drenajı & masaj */
-  { id: 'dr-face', cat: 'drainage', title: 'Sabah yüz masajı (2 dk)', summary: 'Ellerle hafif akış, sabah şişliğini azaltmaya yardımcı olabilir ve yüzünü daha dinlenmiş gösterebilir.', chips: ['2 dk', 'Sabah'], steps: [
+    { id: 'dr-face', cat: 'drainage', title: 'Sabah yüz masajı (2 dk)', summary: 'Ellerle hafif akış, sabah şişliğini azaltmaya yardımcı olabilir ve yüzünü daha dinlenmiş gösterebilir.', chips: ['2 dk', 'Sabah'], steps: [
     'Ellerini yıka; cildine hafif bir nemlendirici sür.',
     'Parmak uçlarınla alından kulak önüne doğru hafifçe kaydır.',
     'Kulak önünden çene kenarına, oradan köprücük kemiğine doğru inen hareketler yap.',
@@ -801,8 +805,7 @@ const legacyGuides = [
     'Sonrasında nemlendirici sür.'
   ], caution: 'Cildin çok hassas veya soğuğa duyarlıysa atla. Göz çevresine sert basınç uygulama.' },
 
-  /* Appeal maxxing */
-  { id: 'ap-confidence', cat: 'appeal', title: 'Özgüven bir duruşla başlar', summary: 'Kendine güvenen görünmek, çoğunlukla nasıl durduğun ve hareket ettiğinle ilgilidir.', chips: ['Her gün'], steps: [
+    { id: 'ap-confidence', cat: 'appeal', title: 'Özgüven bir duruşla başlar', summary: 'Kendine güvenen görünmek, çoğunlukla nasıl durduğun ve hareket ettiğinle ilgilidir.', chips: ['Her gün'], steps: [
     'Omuzlarını geriye ve aşağıya al; göğsünü aç, başını dik tut.',
     'Olduğundan biraz daha yavaş hareket et; acele etme.',
     'Ellerini saklama; cebinde tutmak yerine rahat bırak.',
@@ -852,8 +855,7 @@ const legacyGuides = [
     'Sürekli performans göstermeye çalışma; ölçüyü kaçırma.'
   ] },
 
-  /* Konuşma tüyoları */
-  { id: 'tk-open', cat: 'talk', title: 'Sohbeti başlatmak', summary: 'Sohbet başlatmak için büyük bir plana gerek yok; doğal bir bağlam yeter.', chips: ['Sohbette'], steps: [
+    { id: 'tk-open', cat: 'talk', title: 'Sohbeti başlatmak', summary: 'Sohbet başlatmak için büyük bir plana gerek yok; doğal bir bağlam yeter.', chips: ['Sohbette'], steps: [
     '“Merhaba, ben …” de; kısa ve basit başla.',
     'Ortamdan bir bağlam yakala: sıra, müzik, etkinlik, ortak bir detay.',
     'Açık uçlu bir soru sor: “Burayı ilk kez mi deniyorsun?” gibi.',
@@ -903,8 +905,7 @@ const legacyGuides = [
     'Kendine kızmadan devam et; bir sonraki denemeyi kolaylaştırır.'
   ] },
 
-  /* Stil & bakım */
-  { id: 'st-fit', cat: 'style', title: 'Kıyafet bedene otursun', summary: 'Ucuz bir kıyafet bile doğru bedenle pahalı görünebilir.', chips: ['Giyim'], steps: [
+    { id: 'st-fit', cat: 'style', title: 'Kıyafet bedene otursun', summary: 'Ucuz bir kıyafet bile doğru bedenle pahalı görünebilir.', chips: ['Giyim'], steps: [
     'Omuz dikişi omzunla aynı hizada mı kontrol et.',
     'Kol ve paça boyunu kendi bedenine göre ayarla.',
     'Dar mı geldi, bir beden büyüğünü dene; numaralara takılma.',
@@ -976,7 +977,6 @@ function toggleGuideStep(guideId, stepIndex) {
   if (done.size === guide.steps.length) showToast('Rehber tamam ✦');
 }
 
-/* ---------- Shared ---------- */
 
 function renderAll() {
   renderHome();
@@ -992,9 +992,33 @@ function showToast(message) {
   toastTimer = window.setTimeout(() => toast.classList.remove('is-visible'), 2200);
 }
 
+function reveal(root) {
+  if (!window.gsap || !root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const targets = [...root.querySelectorAll('.page-head, .tabs, .rt-periods, .hero, .stat, .card, .water-card, .tracker-card, .streak-hero, .product-card, .plan-card, .pick-card, .academy-card, .guide-card, .progress-hero, .timeline-card, .data-card, .recommendation-card, .personal-snapshot')]
+    .filter((node) => node.offsetParent !== null);
+  if (!targets.length) return;
+  const show = (nodes) => window.gsap.fromTo(nodes, { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.45, stagger: 0.04, ease: 'power3.out', overwrite: true, clearProps: 'all' });
+  const later = targets.filter((node) => node.getBoundingClientRect().top > window.innerHeight);
+  show(targets.filter((node) => !later.includes(node)));
+  if (!later.length || !('IntersectionObserver' in window)) return;
+  const observer = new IntersectionObserver((entries) => {
+    entries.filter((entry) => entry.isIntersecting).forEach((entry) => {
+      observer.unobserve(entry.target);
+      show(entry.target);
+    });
+  });
+  later.forEach((node) => observer.observe(node));
+}
+
+function closeDock() {
+  document.getElementById('dock').classList.remove('is-open');
+  document.getElementById('dock-toggle').setAttribute('aria-expanded', 'false');
+}
+
 function navigate(screenName) {
   const validScreens = ['home', 'plan', 'guide', 'academy', 'analysis', 'progress'];
   const target = validScreens.includes(screenName) ? screenName : 'home';
+  document.body.dataset.theme = target;
   document.querySelectorAll('.screen').forEach((screen) => {
     const active = screen.id === `screen-${target}`;
     screen.hidden = !active;
@@ -1003,10 +1027,47 @@ function navigate(screenName) {
   document.querySelectorAll('.nav-item').forEach((item) => {
     const active = item.dataset.screen === target;
     item.classList.toggle('is-selected', active);
-    if (active) item.setAttribute('aria-current', 'page');
-    else item.removeAttribute('aria-current');
+    if (active) {
+      item.setAttribute('aria-current', 'page');
+    } else item.removeAttribute('aria-current');
   });
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  document.querySelectorAll('.dock-tab').forEach((item) => item.classList.toggle('is-selected', item.dataset.screen === target));
+  document.getElementById('dock-toggle').classList.toggle('is-selected', !document.querySelector('.dock-tab.is-selected'));
+  closeDock();
+  window.scrollTo({ top: 0 });
+  reveal(document.getElementById(`screen-${target}`));
+}
+
+function setupDock() {
+  const dock = document.getElementById('dock');
+  const toggle = document.getElementById('dock-toggle');
+  toggle.addEventListener('click', () => {
+    const open = dock.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', String(open));
+    if (open && window.gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      window.gsap.fromTo('.dock-menu .nav-item', { autoAlpha: 0, y: 6 }, { autoAlpha: 1, y: 0, duration: 0.18, stagger: 0.02, clearProps: 'all' });
+    }
+  });
+  document.addEventListener('click', (event) => {
+    if (!dock.contains(event.target)) closeDock();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeDock();
+  });
+}
+
+function setupTabs() {
+  document.querySelectorAll('[data-tabs]').forEach((group) => {
+    group.querySelectorAll('[data-tab]').forEach((button) => {
+      button.addEventListener('click', () => {
+        group.querySelectorAll('[data-tab]').forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+        document.querySelectorAll(`[data-group="${group.dataset.tabs}"]`).forEach((panel) => {
+          panel.hidden = panel.dataset.panel !== button.dataset.tab;
+          if (!panel.hidden) reveal(panel);
+        });
+      });
+    });
+  });
 }
 
 function openInstallHelp() {
@@ -1049,6 +1110,17 @@ function setupNavigation() {
   document.querySelector('.brand').addEventListener('click', (event) => {
     event.preventDefault();
     navigate('home');
+  });
+}
+
+function setupViews() {
+  const bento = document.getElementById('bento');
+  const buttons = document.querySelectorAll('.segmented [data-view]');
+  buttons.forEach((button) => {
+    button.addEventListener('click', () => {
+      bento.dataset.view = button.dataset.view;
+      buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+    });
   });
 }
 
@@ -1183,6 +1255,9 @@ function setupServiceWorker() {
 
 renderProfileQuestions();
 setupNavigation();
+setupViews();
+setupDock();
+setupTabs();
 setupProfileForm();
 setupReset();
 setupInstall();
@@ -1190,4 +1265,6 @@ setupDataTools();
 setupWelcome();
 setupDayRollover();
 renderAll();
+document.body.dataset.theme = 'home';
+reveal(document.getElementById('screen-home'));
 setupServiceWorker();
