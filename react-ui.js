@@ -1,4 +1,4 @@
-/* React 18 + htm: Glow-up, günlük rutin ve ürün bölümleri. */
+
 const { useEffect, useReducer, useState } = React;
 const html = htm.bind(React.createElement);
 
@@ -267,7 +267,7 @@ function Academy() {
   return html`
     <div className="page-intro">
       <span className="eyebrow muted">AKADEMİ</span>
-      <h1 id="academy-title">Kendini<br /><span>eğit.</span></h1>
+      <h1 id="academy-title">Kendini <span>eğit.</span></h1>
       <p>Sekiz eğitim: Mentality, Communication, Social Intelligence, Intelligence, Character, Daily Habits, Grooming ve Style. Her eğitimde yalnızca konu anlatımı, gerçek hayat örnekleri, uygulama egzersizi ve kısa test var; ilerlemen Glow-up bölümündeki Akademi takibinde ayrıca görünür.</p>
     </div>
 
@@ -311,53 +311,70 @@ function Academy() {
   `;
 }
 
+const PERIOD_ICONS = {
+  0: html`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v8"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="m8 6 4-4 4 4"/><path d="M16 18a4 4 0 0 0-8 0"/></svg>`,
+  1: html`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>`,
+  2: html`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>`
+};
+
 function RoutineList() {
   useAscendStore();
   const done = getRoutineDone();
+  const groups = [...new Set(routineSteps.map((item) => item.group))];
+  const stepsOf = (group) => routineSteps.filter((item) => item.group === group);
+  const [current, setCurrent] = useState(() => groups.find((group) => stepsOf(group).some((item) => !done.has(item.id))) || groups[0]);
+  const [openId, setOpenId] = useState(null);
   const total = routineSteps.length;
   const completed = routineSteps.filter((item) => done.has(item.id)).length;
   const percent = Math.round((completed / total) * 100);
-  const groups = [...new Set(routineSteps.map((item) => item.group))];
-
-  useEffect(() => {
-    const count = document.getElementById('routine-count');
-    if (!count) return;
-    count.textContent = `${completed}/${total}`;
-    count.setAttribute('aria-label', `${completed} / ${total} adım tamamlandı`);
-  }, [completed, total]);
+  const list = stepsOf(current);
+  const next = list.find((item) => !done.has(item.id));
 
   return html`
-    <div className="routine-progress" aria-hidden="true">
-      <i style=${{ width: `${percent}%` }}></i>
-    </div>
-    ${groups.map((group) => html`
-      <div className="routine-group" key=${group}>
-        <span className="routine-group-title">${group}</span>
-        <div className="timeline">
-          ${routineSteps.filter((item) => item.group === group).map((item) => {
-            const isDone = done.has(item.id);
-            return html`
-              <div className=${`timeline-step${isDone ? ' is-done' : ''}`} key=${item.id}>
-                <button
-                  className="step-check"
-                  type="button"
-                  onClick=${() => toggleRoutine(item.id)}
-                  aria-pressed=${isDone}
-                  aria-label=${`${isDone ? 'Rutin adımını geri al' : 'Rutin adımını tamamla'}: ${item.title} (${item.product})`}
-                >
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6" /></svg>
-                </button>
-                <div className="step-copy">
-                  <span className="step-product">${item.product}</span>
-                  <strong>${item.title}</strong>
-                <details><summary>Nasıl uygulanır?</summary><span>${item.detail}</span></details>
-                  ${item.caution ? html`<small className="step-caution">Dikkat: ${item.caution}</small>` : null}
-                </div>
-              </div>`;
-          })}
-        </div>
+    <article className="card rt-hero">
+      <div>
+        <span className="eyebrow">BUGÜNÜN RUTİNİ</span>
+        <strong>${completed}<small>/${total}</small></strong>
+        <p>${completed === total ? 'Hepsi tamam' : `${total - completed} adım kaldı`}</p>
       </div>
-    `)}
+      <div className="rt-ring" style=${{ '--value': percent }} role="img" aria-label=${`Yüzde ${percent}`}><span>%${percent}</span></div>
+    </article>
+
+    <div className="rt-periods" role="group" aria-label="Gün bölümü">
+      ${groups.map((group, index) => {
+        const items = stepsOf(group);
+        const count = items.filter((item) => done.has(item.id)).length;
+        return html`
+          <button key=${group} type="button" aria-pressed=${current === group} onClick=${() => { setCurrent(group); setOpenId(null); }}>
+            ${PERIOD_ICONS[index]}
+            <b>${group}</b>
+            <small>${count}/${items.length}</small>
+            <i><em style=${{ width: `${(count / items.length) * 100}%` }}></em></i>
+          </button>`;
+      })}
+    </div>
+
+    <div className="card rt-list">
+      ${list.map((item) => {
+        const isDone = done.has(item.id);
+        const isOpen = openId === item.id;
+        return html`
+          <div className=${`rt-item${isDone ? ' is-done' : ''}${next && next.id === item.id ? ' is-next' : ''}${isOpen ? ' is-open' : ''}`} key=${item.id}>
+            <button type="button" className="rt-check" aria-pressed=${isDone} aria-label=${`${isDone ? 'Geri al' : 'Tamamla'}: ${item.title}`} onClick=${() => toggleRoutine(item.id)}>
+              <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+            </button>
+            <button type="button" className="rt-main" aria-expanded=${isOpen} onClick=${() => setOpenId(isOpen ? null : item.id)}>
+              <span className="rt-text"><strong>${item.title}</strong><small>${item.product}</small></span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            ${isOpen ? html`
+              <div className="rt-detail">
+                <p>${item.detail}</p>
+                ${item.caution ? html`<p className="rt-caution"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span>${item.caution}</span></p>` : null}
+              </div>` : null}
+          </div>`;
+      })}
+    </div>
   `;
 }
 
@@ -370,6 +387,7 @@ function ProductSection() {
       <div className="product-head"><span className="eyebrow muted">DOLABIN</span><span className="product-spark" aria-hidden="true">✦</span></div>
       <h2 id="shelf-heading">Dolabındakiler</h2>
       <p className="product-note">Fotoğraftan ve ekran görüntünden okunanlar. Bazı etiketler net değil; eksik ya da yanlış varsa söyle, düzeltelim.</p>
+      <details><summary className="eyebrow">LİSTEYİ AÇ ▾</summary>
       <div className="product-shelf-list">
         ${productShelf.map((group) => html`
           <div className="shelf-group" key=${group.group}>
@@ -380,6 +398,7 @@ function ProductSection() {
           </div>
         `)}
       </div>
+      </details>
     </article>
 
     <article className="product-card glass" aria-labelledby="recs-heading">
@@ -400,8 +419,8 @@ function ProductSection() {
           >${option.label}</button>
         `)}
       </div>
-      <div className="gradual">
-        <span className="eyebrow muted">TEK TEK EKLE</span>
+      <details className="gradual">
+        <summary className="eyebrow">TEK TEK EKLE ▾</summary>
         <ol className="gradual-list">
           ${plan.gradual.map((step, index) => html`
             <li key=${step.title}>
@@ -410,7 +429,7 @@ function ProductSection() {
             </li>
           `)}
         </ol>
-      </div>
+      </details>
       <div className="product-rec-list">
         ${plan.items.map((item, index) => {
           const selected = item.picks[plan.budget] || [];
@@ -419,11 +438,11 @@ function ProductSection() {
             .map((option) => `${option.label}: ${(item.picks[option.id] || [])[0] || '—'}`)
             .join(' · ');
           return html`
-            <article className="rec-card" key=${`${item.title}-${index}`}>
-              <div className="rec-top">
+            <details className="rec-card" key=${`${item.title}-${index}`}>
+              <summary className="rec-top">
                 <span className="rec-order" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>
                 <div className="rec-heading"><span className="rec-kicker">${item.kicker}</span><h3>${item.title}</h3></div>
-              </div>
+              </summary>
               <p className="rec-why">${item.why}</p>
               ${item.candidate ? html`<p className="rec-candidate"><span aria-hidden="true">✦</span> ${item.candidate}</p>` : null}
               <div className="rec-block"><span className="rec-label">NASIL KULLANILIR</span><p>${item.how}</p></div>
@@ -435,7 +454,7 @@ function ProductSection() {
               </div>
               <p className="rec-alts"><strong>Diğer bütçeler:</strong> ${otherText}</p>
               ${item.caution ? html`<p className="rec-caution"><span aria-hidden="true">!</span> ${item.caution}</p>` : null}
-            </article>`;
+            </details>`;
         })}
       </div>
       <p className="product-foot">Markalar örnek; aynı işi gören başka bir şey de olur. Teşhis değil, bakım önerisi.</p>
@@ -448,6 +467,7 @@ function GlowUp() {
   const [filter, setFilter] = useState('all');
   const [openId, setOpenId] = useState(null);
   const [query, setQuery] = useState('');
+  const [limit, setLimit] = useState(6);
 
   const profile = state.profile;
   const areas = Array.isArray(profile.focusAreas) ? profile.focusAreas : [];
@@ -545,7 +565,7 @@ function GlowUp() {
       </div>
     ` : html`
     <div className="guide-list">
-      ${filtered.map((guide) => {
+      ${filtered.slice(0, needle ? filtered.length : limit).map((guide) => {
         const done = getGuideDone(guide.id);
         const total = guide.steps.length;
         const completed = guide.steps.filter((step, index) => done.has(index)).length;
@@ -613,11 +633,11 @@ function GlowUp() {
             </div>
           </details>`;
       })}
-    </div>`}
+    </div>
+    ${!needle && filtered.length > limit ? html`<button type="button" className="ghost-button" onClick=${() => setLimit(limit + 6)}>Daha fazla göster (${filtered.length - limit})</button>` : null}`}
   `;
 }
 
-/* ---------- Yıllık tutarlılık takibi ---------- */
 
 const TRACKER_MONTHS = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
 const TRACKER_WEEKDAYS = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
@@ -691,6 +711,7 @@ function Tracker() {
   const [metric, setMetric] = useState('quests');
   const [period, setPeriod] = useState('year');
   const [loading, setLoading] = useState(true);
+  const [picked, setPicked] = useState(null);
 
   useEffect(() => {
     setLoading(true);
@@ -732,8 +753,6 @@ function Tracker() {
     cursor.setDate(cursor.getDate() + 1);
   }
   const bestStreak = Math.max(bestRun, state.streak || 0);
-
-  // Haftalık karşılaştırma (görevler)
   const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   monday.setDate(monday.getDate() - ((now.getDay() + 6) % 7));
   const weekTotal = (start) => {
@@ -764,7 +783,7 @@ function Tracker() {
             const untracked = info.level < 0 || (!info.hasEntry && key < firstKey);
             const levelClass = future ? 'is-future' : untracked ? 'is-none' : `is-lv-${info.level}`;
             const order = Math.round((new Date(year, monthIndex, day) - new Date(year, 0, 1)) / 86400000);
-            return html`<span key=${key} className=${`tdot ${levelClass}`} style=${{ '--i': order }}></span>`;
+            return html`<span key=${key} className=${`tdot ${levelClass}${picked === key ? ' is-picked' : ''}`} style=${{ '--i': order }} onClick=${() => !future && setPicked(key)}></span>`;
           }))}
         </div>
       </div>`;
@@ -824,12 +843,14 @@ function Tracker() {
                       className=${`zoom-day ${levelClass}${key === todayKey ? ' is-today' : ''}`}
                       disabled=${future}
                       aria-label=${`${day} ${TRACKER_MONTHS[zoomIndex]}: ${trackerDetail(metric, key)}`}
-                      onClick=${() => showToast(`${day} ${TRACKER_MONTHS[zoomIndex]} · ${trackerDetail(metric, key)}`)}
+                      onClick=${() => setPicked(key)}
                     >${day}</button>`;
                 }))}
               </div>
             </div>
           `}
+
+          <${DayDetail} day=${picked || todayKey} />
 
           <div className="tracker-legend" aria-hidden="true">
             <span className="tracker-legend-item"><i className="lg-0"></i>0</span>
@@ -881,6 +902,117 @@ function Tracker() {
       </article>
     `}
   `;
+}
+
+function DayDetail({ day }) {
+  const done = new Set(state.completedByDate[day] || []);
+  const [year, month, date] = day.split('-').map(Number);
+  const title = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', weekday: 'long' }).format(new Date(year, month - 1, date));
+  const names = quests.filter((quest) => done.has(quest.id)).map((quest) => quest.title);
+  return html`
+    <div className="day-detail" aria-live="polite">
+      <strong>${title}</strong>
+      <div className="day-facts">
+        <span><b>${trackerValue('quests', day).value}</b> görev</span>
+        <span><b>${trackerValue('routine', day).value}</b> rutin adımı</span>
+        <span><b>${formatAmount(trackerValue('water', day).value)}</b> su</span>
+      </div>
+      <p>${names.length ? names.join(' · ') : 'Bu gün için tamamlanan görev kaydı yok.'}</p>
+    </div>`;
+}
+
+function longestRun() {
+  const days = Object.keys(state.activityByDate).filter((key) => Number(state.activityByDate[key]?.completed || 0) > 0).sort();
+  let best = 0;
+  let run = 0;
+  let previous = null;
+  days.forEach((key) => {
+    const [year, month, date] = key.split('-').map(Number);
+    const stamp = Date.UTC(year, month - 1, date);
+    run = previous !== null && stamp - previous === 86400000 ? run + 1 : 1;
+    previous = stamp;
+    best = Math.max(best, run);
+  });
+  return Math.max(best, state.streak || 0);
+}
+
+function totalRoutineSteps() {
+  return Object.values(state.routineByDate).reduce((sum, list) => sum + (Array.isArray(list) ? list.length : 0), 0);
+}
+
+function Bars({ title, note, data }) {
+  const top = Math.max(1, ...data.map((item) => item.value));
+  return html`
+    <article className="card chart">
+      <div className="card-head"><h2>${title}</h2><span className="chip">${note}</span></div>
+      <div className="bars" style=${{ '--count': data.length }}>
+        ${data.map((item) => html`
+          <div className="bar" key=${item.key} aria-label=${`${item.label}: ${item.value}`}>
+            <b>${item.value || ''}</b>
+            <span><i style=${{ height: `${(item.value / top) * 100}%` }}></i></span>
+            <small>${item.label}</small>
+          </div>`)}
+      </div>
+    </article>`;
+}
+
+function Charts() {
+  useAscendStore();
+  const now = new Date();
+  const count = (key) => Number(state.activityByDate[key]?.completed || 0);
+  const week = Array.from({ length: 7 }, (_, index) => {
+    const date = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 6 + index);
+    return { key: dateKey(date), label: new Intl.DateTimeFormat('tr-TR', { weekday: 'short' }).format(date), value: count(dateKey(date)) };
+  });
+  const months = TRACKER_MONTHS.map((label, index) => {
+    const prefix = `${now.getFullYear()}-${String(index + 1).padStart(2, '0')}-`;
+    return { key: label, label: label[0], value: Object.keys(state.activityByDate).filter((key) => key.startsWith(prefix)).reduce((sum, key) => sum + count(key), 0) };
+  });
+  return html`
+    <div className="metrics">
+      <div className="card metric"><strong>${state.streak}</strong><span>güncel seri</span></div>
+      <div className="card metric"><strong>${longestRun()}</strong><span>en uzun seri</span></div>
+      <div className="card metric"><strong>${totalRoutineSteps()}</strong><span>rutin adımı</span></div>
+    </div>
+    <${Bars} title="Son 7 gün" note="görev" data=${week} />
+    <${Bars} title="Aylık toplam" note=${String(now.getFullYear())} data=${months} />`;
+}
+
+function Badges() {
+  useAscendStore();
+  const list = [
+    { name: 'İlk adım', goal: 1, value: getTotalDone(), unit: 'görev' },
+    { name: 'Ritim', goal: 7, value: longestRun(), unit: 'gün seri' },
+    { name: 'Demir irade', goal: 30, value: longestRun(), unit: 'gün seri' },
+    { name: 'Bakım ustası', goal: 100, value: totalRoutineSteps(), unit: 'rutin adımı' },
+    { name: 'Yüzlük', goal: 100, value: getTotalDone(), unit: 'görev' },
+    { name: 'Öğrenci', goal: academyTracks.length, value: academyTracks.filter((track) => state.academyPassed[track.id]).length, unit: 'eğitim' }
+  ];
+  return html`
+    <div className="badges">
+      ${list.map((item) => html`
+        <div className=${`card badge${item.value >= item.goal ? ' is-earned' : ''}`} key=${item.name}>
+          <strong>${item.name}</strong>
+          <span>${Math.min(item.value, item.goal)}/${item.goal} ${item.unit}</span>
+          <i><em style=${{ width: `${Math.min(100, (item.value / item.goal) * 100)}%` }}></em></i>
+        </div>`)}
+    </div>`;
+}
+
+function ProfileSummary() {
+  useAscendStore();
+  const { current, next } = getCurrentRank();
+  return html`
+    <article className="card profile-hero">
+      <div className="orbit" style=${{ '--value': getRankProgress() }}><span>${current.name}</span></div>
+      <div><strong>${state.xp.toLocaleString('tr-TR')} XP</strong><p>${next ? `${next.name} için ${next.min - state.xp} XP` : 'En üst seviye'}</p></div>
+    </article>
+    <div className="metrics">
+      <div className="card metric"><strong>${state.streak}</strong><span>seri</span></div>
+      <div className="card metric"><strong>${getTotalDone()}</strong><span>görev</span></div>
+      <div className="card metric"><strong>${getActiveDayCount()}</strong><span>aktif gün</span></div>
+    </div>
+    <${Badges} />`;
 }
 
 const WATER_GOALS = [1500, 2000, 2500, 3000];
@@ -1110,3 +1242,8 @@ if (academyRoot) ReactDOM.createRoot(academyRoot).render(html`<${Academy} />`);
 
 const trackerRoot = document.getElementById('tracker-root');
 if (trackerRoot) ReactDOM.createRoot(trackerRoot).render(html`<${Tracker} />`);
+
+[['charts-root', Charts], ['badges-root', Badges], ['profile-root', ProfileSummary]].forEach(([id, Component]) => {
+  const node = document.getElementById(id);
+  if (node) ReactDOM.createRoot(node).render(html`<${Component} />`);
+});
