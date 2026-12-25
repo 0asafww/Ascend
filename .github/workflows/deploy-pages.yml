@@ -28,7 +28,7 @@ jobs:
       - name: Prepare static site
         run: |
           mkdir -p _site/vendor
-          cp index.html styles.css app.js guides.js products.js academy.js react-ui.js sw.js manifest.webmanifest download.html Ascend-Site-Tanitimi.txt _site/
+          cp index.html styles.css app.js guides.js products.js academy.js react-ui.js features.js sw.js manifest.webmanifest download.html Ascend-Site-Tanitimi.txt _site/
           cp -R vendor/. _site/vendor/
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3

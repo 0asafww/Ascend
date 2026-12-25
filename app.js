@@ -195,9 +195,16 @@ function computeStreak() {
   const cursor = new Date();
   const activeOn = (date) => Number(state.activityByDate[dateKey(date)]?.completed || 0) > 0;
   if (!activeOn(cursor)) cursor.setDate(cursor.getDate() - 1);
+  const frozenWeeks = new Set();
   let count = 0;
-  while (activeOn(cursor)) {
-    count += 1;
+  while (true) {
+    if (activeOn(cursor)) count += 1;
+    else {
+      const week = dateKey(new Date(cursor.getFullYear(), cursor.getMonth(), cursor.getDate() - ((cursor.getDay() + 6) % 7)));
+      const before = new Date(cursor.getFullYear(), cursor.getMonth(), cursor.getDate() - 1);
+      if (frozenWeeks.has(week) || !activeOn(before)) break;
+      frozenWeeks.add(week);
+    }
     cursor.setDate(cursor.getDate() - 1);
   }
   return count;
