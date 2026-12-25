@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ascend-shell-v26';
+const CACHE_NAME = 'ascend-shell-v27';
 const APP_FILES = ['./', './index.html', './styles.css', './guides.js', './products.js', './academy.js', './app.js', './react-ui.js', './features.js', './vendor/react.production.min.js', './vendor/react-dom.production.min.js', './vendor/htm.umd.js', './manifest.webmanifest', './vendor/gsap.min.js', './vendor/fonts/instrument-serif-latin-400-italic.woff2', './vendor/fonts/instrument-serif-latin-ext-400-italic.woff2', './vendor/fonts/urbanist-latin-wght-normal.woff2', './vendor/fonts/urbanist-latin-ext-wght-normal.woff2'];
 
 self.addEventListener('install', (event) => {

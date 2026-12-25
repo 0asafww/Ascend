@@ -74,10 +74,7 @@ function openEditor() {
   };
 }
 
-const boxingCombos = ['Jab · Cross', 'Jab · Jab · Cross', 'Jab · Cross · Hook', 'Cross · Hook · Cross', 'Jab · Uppercut · Hook', 'Serbest: kalçadan döndür'];
-
 const timerPresets = {
-  box: { name: 'Shadow boxing', phases: boxingCombos.flatMap((combo, index) => [{ label: `Raund ${index + 1}: ${combo}`, seconds: 120 }, ...(index < boxingCombos.length - 1 ? [{ label: 'Dinlen', seconds: 30 }] : [])]) },
   walk: { name: 'Yürüyüş', phases: [{ label: 'Tempolu yürü', seconds: 1200 }] },
   face: { name: 'Yüz masajı', phases: [{ label: 'Hafif dokun', seconds: 120 }] },
   posture: { name: 'Duruş', phases: [{ label: 'Chin tuck ve göğüs açma', seconds: 60 }] }

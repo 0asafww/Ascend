@@ -394,7 +394,7 @@ dialog::backdrop { background: #0009; }
 .edit-list { display: grid; gap: 6px; }
 .edit-row { display: grid; grid-template-columns: 120px minmax(0, 1fr) 40px; gap: 6px; align-items: center; }
 .edit-remove, .product-row button { width: 40px; height: 40px; border-radius: 10px; font-size: 20px; color: var(--muted); }
-.preset-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.preset-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 .timer-ring { width: 230px; height: 230px; margin: 18px auto 6px; display: grid; place-items: center; border-radius: 50%; background: conic-gradient(var(--a) calc(var(--value, 0) * 1%), #ffffff1a 0); }
 .timer-ring > div { width: 210px; height: 210px; display: grid; place-content: center; justify-items: center; padding: 16px; border-radius: 50%; background: var(--bg); text-align: center; }
 .timer-ring strong { font: italic 400 58px/1.1 var(--serif); font-variant-numeric: tabular-nums; }
