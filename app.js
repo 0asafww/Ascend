@@ -1001,7 +1001,7 @@ function showToast(message) {
 
 function reveal(root) {
   if (!window.gsap || !root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const targets = [...root.querySelectorAll('.page-head, .tabs, .rt-periods, .hero, .stat, .card, .water-card, .tracker-card, .streak-hero, .product-card, .plan-card, .pick-card, .academy-card, .guide-card, .progress-hero, .timeline-card, .data-card, .recommendation-card, .personal-snapshot')]
+  const targets = [...root.querySelectorAll('.page-head, .tabs, .photo-grid, .rt-periods, .hero, .stat, .card, .water-card, .tracker-card, .streak-hero, .product-card, .plan-card, .pick-card, .academy-card, .guide-card, .progress-hero, .timeline-card, .data-card, .recommendation-card, .personal-snapshot')]
     .filter((node) => node.offsetParent !== null);
   if (!targets.length) return;
   const show = (nodes) => window.gsap.fromTo(nodes, { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.45, stagger: 0.04, ease: 'power3.out', overwrite: true, clearProps: 'all' });
@@ -1023,7 +1023,7 @@ function closeDock() {
 }
 
 function navigate(screenName) {
-  const validScreens = ['home', 'plan', 'guide', 'academy', 'analysis', 'progress'];
+  const validScreens = ['home', 'plan', 'guide', 'academy', 'analysis', 'progress', 'journal'];
   const target = validScreens.includes(screenName) ? screenName : 'home';
   document.body.dataset.theme = target;
   document.querySelectorAll('.screen').forEach((screen) => {

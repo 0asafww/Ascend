@@ -21,6 +21,7 @@
   <script src="./app.js" defer></script>
   <script src="./react-ui.js" defer></script>
   <script src="./features.js" defer></script>
+  <script src="./journal.js" defer></script>
 </head>
 <body>
   <div class="boot" id="boot" aria-hidden="true">
@@ -38,7 +39,8 @@
         <span class="brand-copy"><strong>ASCEND</strong></span>
       </a>
       <div class="top-actions">
-        <button class="round-button" id="install-button" type="button" aria-label="Ana ekrana ekle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /></svg></button>
+        <div class="top-actions"><button class="round-button" id="mode-button" type="button" aria-label="Açık tema" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v2" /><path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715" /><path d="M16 12a4 4 0 0 0-4-4" /><path d="m19 5-1.256 1.256" /><path d="M20 12h2" /></svg></button>
+      <button class="round-button" id="install-button" type="button" aria-label="Ana ekrana ekle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /></svg></button></div>
       </div>
     </header>
 
@@ -238,7 +240,18 @@
 </div>
 </section>
 
-      </main>
+      <section class="screen" id="screen-journal" aria-labelledby="journal-title" hidden>
+<div class="page-head"><h1 id="journal-title">Günlüğüm</h1><span class="chip">Sadece bu cihazda</span></div>
+<div class="tabs is-scroll" role="group" data-tabs="journal"><button type="button" data-tab="skin" aria-pressed="true">Cilt</button><button type="button" data-tab="hair" aria-pressed="false">Saç</button><button type="button" data-tab="outfit" aria-pressed="false">Kombin</button><button type="button" data-tab="scent" aria-pressed="false">Koku</button><button type="button" data-tab="sleep" aria-pressed="false">Uyku</button><button type="button" data-tab="journey" aria-pressed="false">90 Gün</button></div>
+<div class="panel" data-group="journal" data-panel="skin"></div>
+<div class="panel" data-group="journal" data-panel="hair" hidden></div>
+<div class="panel" data-group="journal" data-panel="outfit" hidden></div>
+<div class="panel" data-group="journal" data-panel="scent" hidden></div>
+<div class="panel" data-group="journal" data-panel="sleep" hidden></div>
+<div class="panel" data-group="journal" data-panel="journey" hidden></div>
+</section>
+
+    </main>
 
     <nav class="dock" id="dock" aria-label="Ana gezinme">
       <div class="dock-menu" id="dock-menu">
@@ -246,6 +259,7 @@
         <button type="button" class="nav-item" data-screen="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4" /><path d="M16 2v4" /><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M3 10h18" /><path d="m9 16 2 2 4-4" /></svg><span class="nav-label">Rutin</span><small>19 adım</small><svg class="nav-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></button>
         <button type="button" class="nav-item" data-screen="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /><path d="M20 2v4" /><path d="M22 4h-4" /><circle cx="4" cy="20" r="2" /></svg><span class="nav-label">Glow-up</span><small>36 rehber</small><svg class="nav-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></button>
         <button type="button" class="nav-item" data-screen="academy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /><path d="M22 10v6" /><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></svg><span class="nav-label">Akademi</span><small>8 eğitim</small><svg class="nav-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></button>
+        <button type="button" class="nav-item" data-screen="journal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" /><path d="M2 6h4" /><path d="M2 10h4" /><path d="M2 14h4" /><path d="M2 18h4" /><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /></svg><span class="nav-label">Günlüğüm</span><small>Cilt, saç, uyku</small><svg class="nav-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></button>
         <button type="button" class="nav-item" data-screen="analysis"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5" /><path d="M20 21a8 8 0 0 0-16 0" /></svg><span class="nav-label">Profil</span><small>Seviye ve ayarlar</small><svg class="nav-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></button>
         <button type="button" class="nav-item" data-screen="progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16v5" /><path d="M16 14v7" /><path d="M20 10v11" /><path d="m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15" /><path d="M4 18v3" /><path d="M8 14v7" /></svg><span class="nav-label">İlerleme</span><small>Harita ve analiz</small><svg class="nav-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></button>
       </div>
