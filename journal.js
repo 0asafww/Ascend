@@ -238,7 +238,7 @@ function setupSwipe() {
   const main = document.getElementById('main-content');
   let start = null;
   main.addEventListener('touchstart', (event) => {
-    const blocked = event.touches.length > 1 || event.target.closest('input, textarea, select, .filter-row, .academy-tracker-list, .tracker-chips, .badges, .tabs');
+    const blocked = event.touches.length > 1 || event.target.closest('input, textarea, select, .filter-row, .academy-tracker-list, .month-cards, .badges, .tabs');
     start = blocked ? null : { x: event.touches[0].clientX, y: event.touches[0].clientY };
   }, { passive: true });
   main.addEventListener('touchend', (event) => {
@@ -271,12 +271,6 @@ function setupPolish() {
         toggle();
       }
     });
-  });
-  document.getElementById('tracker-root').addEventListener('click', (event) => {
-    const label = event.target.closest('.tracker-month-label');
-    if (!label) return;
-    const index = [...document.querySelectorAll('.tracker-month-label')].indexOf(label);
-    document.querySelectorAll('.tracker-chip')[index + 1]?.click();
   });
 }
 
