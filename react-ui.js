@@ -1087,7 +1087,7 @@ function WaterTracker() {
         <svg className="bottle" viewBox="0 0 120 260" role="img" aria-label=${`Su şişesi: yüzde ${percent} dolu, ${formatAmount(total)} / ${formatAmount(goal)}`}>
           <defs>
             <clipPath id="bottle-clip"><path d=${bottlePath} /></clipPath>
-            <linearGradient id="bottle-water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#9fe8ff" /><stop offset="1" stopColor="#2a72e8" /></linearGradient>
+            <linearGradient id="bottle-water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ddebf5" /><stop offset="1" stopColor="#4f86b0" /></linearGradient>
             <linearGradient id="bottle-glass" x1="0" x2="1"><stop offset="0" stopColor="#fff" stopOpacity=".32" /><stop offset=".24" stopColor="#fff" stopOpacity=".04" /><stop offset=".76" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#fff" stopOpacity=".24" /></linearGradient>
             <linearGradient id="bottle-cap" x1="0" x2="1"><stop offset="0" stopColor="#4a4a55" /><stop offset=".35" stopColor="#cfcfda" /><stop offset="1" stopColor="#3a3a44" /></linearGradient>
           </defs>
