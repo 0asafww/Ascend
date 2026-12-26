@@ -354,14 +354,14 @@ function RoutineList() {
       })}
     </div>
 
-    <div className="card rt-list">
-      ${list.map((item) => {
+    <div className="rt-list" key=${current}>
+      ${list.map((item, index) => {
         const isDone = done.has(item.id);
         const isOpen = openId === item.id;
         return html`
-          <div className=${`rt-item${isDone ? ' is-done' : ''}${next && next.id === item.id ? ' is-next' : ''}${isOpen ? ' is-open' : ''}`} key=${item.id}>
+          <div className=${`rt-item${isDone ? ' is-done' : ''}${next && next.id === item.id ? ' is-next' : ''}${isOpen ? ' is-open' : ''}`} style=${{ '--i': index }} key=${item.id}>
             <button type="button" className="rt-check" aria-pressed=${isDone} aria-label=${`${isDone ? 'Geri al' : 'Tamamla'}: ${item.title}`} onClick=${() => toggleRoutine(item.id)}>
-              <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+              <span><em>${index + 1}</em><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M20 6 9 17l-5-5"/></svg></span>
             </button>
             <button type="button" className="rt-main" aria-expanded=${isOpen} onClick=${() => setOpenId(isOpen ? null : item.id)}>
               <span className="rt-text"><strong>${item.title}</strong><small>${item.product}</small></span>
@@ -690,34 +690,11 @@ function trackerDetail(metric, key) {
   return `${info.value}/${info.max} görev`;
 }
 
-function TrackerLoading() {
-  return html`
-    <div className="tracker-loading" role="status" aria-live="polite">
-      <div className="tracker-loading-bar" aria-hidden="true"><i></i></div>
-      <span className="tracker-loading-text">Kayıtlar hazırlanıyor…</span>
-      <div className="tracker-loading-grid" aria-hidden="true">
-        ${TRACKER_MONTHS.map((label) => html`
-          <div className="tracker-loading-month" key=${label}>
-            ${Array.from({ length: 28 }).map((_, index) => html`<i key=${index} style=${{ animationDelay: `${(index % 7) * 0.08 + (label.charCodeAt(0) % 4) * 0.05}s` }}></i>`)}
-          </div>
-        `)}
-      </div>
-    </div>
-  `;
-}
-
 function Tracker() {
   useAscendStore();
   const [metric, setMetric] = useState('quests');
-  const [period, setPeriod] = useState('year');
-  const [loading, setLoading] = useState(true);
+  const [month, setMonth] = useState(null);
   const [picked, setPicked] = useState(null);
-
-  useEffect(() => {
-    setLoading(true);
-    const timer = window.setTimeout(() => setLoading(false), 620);
-    return () => window.clearTimeout(timer);
-  }, [metric]);
 
   const now = new Date();
   const year = now.getFullYear();
@@ -769,29 +746,42 @@ function Tracker() {
   const lastWeek = weekTotal(lastMonday);
   const weekDiff = thisWeek - lastWeek;
 
-  const months = TRACKER_MONTHS.map((label, monthIndex) => {
-    const weeks = buildMonthWeeks(year, monthIndex);
+  const classFor = (key) => {
+    if (key > todayKey) return 'is-future';
+    const info = dayInfo(key);
+    if (info.level < 0 || (!info.hasEntry && key < firstKey)) return 'is-none';
+    return `is-lv-${info.level}`;
+  };
+
+  const half = (from) => {
+    const start = new Date(year, from, 1);
+    const offset = (start.getDay() + 6) % 7;
+    const days = [];
+    for (const day = new Date(start); day.getFullYear() === year && day.getMonth() < from + 6; day.setDate(day.getDate() + 1)) days.push(new Date(day));
+    const columns = Math.ceil((days.length + offset) / 7);
+    const template = { gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` };
     return html`
-      <div className="tracker-month" key=${label}>
-        <span className="tracker-month-label">${label}</span>
-        <div className="tracker-month-grid" aria-hidden="true">
-          ${weeks.map((week, weekIndex) => week.map((day, dayIndex) => {
-            if (!day) return html`<span key=${`${weekIndex}-${dayIndex}`} className="tdot is-blank"></span>`;
-            const key = dateKey(new Date(year, monthIndex, day));
-            const info = dayInfo(key);
+      <div className="cal-half" key=${from}>
+        <div className="cal-labels" style=${template} aria-hidden="true">
+          ${TRACKER_MONTHS.slice(from, from + 6).map((label, index) => {
+            const column = Math.floor((days.findIndex((day) => day.getMonth() === from + index) + offset) / 7) + 1;
+            return html`<span key=${label} style=${{ gridColumn: column, gridRow: 1 }}>${label}</span>`;
+          })}
+        </div>
+        <div className="cal-dots" style=${template}>
+          ${Array.from({ length: offset }, (_, index) => html`<span key=${`blank-${index}`}></span>`)}
+          ${days.map((day, index) => {
+            const key = dateKey(day);
             const future = key > todayKey;
-            const untracked = info.level < 0 || (!info.hasEntry && key < firstKey);
-            const levelClass = future ? 'is-future' : untracked ? 'is-none' : `is-lv-${info.level}`;
-            const order = Math.round((new Date(year, monthIndex, day) - new Date(year, 0, 1)) / 86400000);
-            return html`<span key=${key} className=${`tdot ${levelClass}${picked === key ? ' is-picked' : ''}`} style=${{ '--i': order }} onClick=${() => !future && setPicked(key)}></span>`;
-          }))}
+            const delay = Math.floor((index + offset) / 7) * 34 + ((index + offset) % 7) * 22 + (from ? 420 : 0);
+            return html`<button key=${key} type="button" disabled=${future} aria-label=${`${day.getDate()} ${TRACKER_MONTHS[day.getMonth()]}: ${trackerDetail(metric, key)}`} className=${`cal-dot ${classFor(key)}${key === (picked || todayKey) ? ' is-picked' : ''}`} style=${{ '--d': `${delay}ms` }} onClick=${() => setPicked(key)}></button>`;
+          })}
         </div>
       </div>`;
-  });
+  };
 
-  const zoomIndex = period === 'year' ? null : Number(period);
-  const zoomWeeks = zoomIndex === null ? [] : buildMonthWeeks(year, zoomIndex);
-
+  const cards = TRACKER_MONTHS.map((label, index) => ({ label, index })).slice(0, now.getMonth() + 1).reverse();
+  const zoomWeeks = month === null ? [] : buildMonthWeeks(year, month);
   const metricLabel = { quests: 'görev', routine: 'rutin adımı', water: 'su' }[metric];
 
   return html`
@@ -807,100 +797,81 @@ function Tracker() {
             { id: 'routine', label: 'Rutin' },
             { id: 'water', label: 'Su' }
           ].map((option) => html`
-            <button
-              key=${option.id}
-              type="button"
-              className=${metric === option.id ? 'is-active' : ''}
-              aria-pressed=${metric === option.id}
-              onClick=${() => setMetric(option.id)}
-            >${option.label}</button>
+            <button key=${option.id} type="button" aria-pressed=${metric === option.id} onClick=${() => setMetric(option.id)}>${option.label}</button>
           `)}
         </div>
       </div>
 
-      ${loading ? html`<${TrackerLoading} />` : html`
-        <div className="tracker-body">
-          ${zoomIndex === null ? html`
-            <div className="tracker-months" aria-label=${`${year} yılı ${metricLabel} haritası`}>${months}</div>
-          ` : html`
-            <div className="tracker-zoom">
-              <span className="tracker-zoom-title">${TRACKER_MONTHS[zoomIndex]} ${year}</span>
-              <div className="tracker-zoom-weekdays" aria-hidden="true">
-                ${TRACKER_WEEKDAYS.map((day) => html`<span key=${day}>${day}</span>`)}
-              </div>
-              <div className="tracker-zoom-grid">
-                ${zoomWeeks.map((week, weekIndex) => week.map((day, dayIndex) => {
-                  if (!day) return html`<span key=${`${weekIndex}-${dayIndex}`} className="zoom-day is-blank"></span>`;
-                  const key = dateKey(new Date(year, zoomIndex, day));
-                  const info = dayInfo(key);
-                  const future = key > todayKey;
-                  const untracked = info.level < 0 || (!info.hasEntry && key < firstKey);
-                  const levelClass = future ? 'is-future' : untracked ? 'is-none' : `is-lv-${info.level}`;
-                  return html`
-                    <button
-                      key=${key}
-                      type="button"
-                      className=${`zoom-day ${levelClass}${key === todayKey ? ' is-today' : ''}`}
-                      disabled=${future}
-                      aria-label=${`${day} ${TRACKER_MONTHS[zoomIndex]}: ${trackerDetail(metric, key)}`}
-                      onClick=${() => setPicked(key)}
-                    >${day}</button>`;
-                }))}
-              </div>
-            </div>
-          `}
+      <div className="cal" key=${metric} aria-label=${`${year} yılı ${metricLabel} haritası`}>
+        ${half(0)}
+        ${half(6)}
+      </div>
 
-          <${DayDetail} day=${picked || todayKey} />
+      <div className="tracker-legend" aria-hidden="true">
+        <span className="tracker-legend-item"><i className="lg-0"></i>0</span>
+        <span className="tracker-legend-item"><i className="lg-1"></i>Az</span>
+        <span className="tracker-legend-item"><i className="lg-2"></i>Orta</span>
+        <span className="tracker-legend-item"><i className="lg-3"></i>İyi</span>
+        <span className="tracker-legend-item"><i className="lg-4"></i>Tam</span>
+        <span className="tracker-legend-item"><i className="lg-none"></i>Kayıt yok</span>
+      </div>
 
-          <div className="tracker-legend" aria-hidden="true">
-            <span className="tracker-legend-item"><i className="lg-0"></i>0</span>
-            <span className="tracker-legend-item"><i className="lg-1"></i>Az</span>
-            <span className="tracker-legend-item"><i className="lg-2"></i>Orta</span>
-            <span className="tracker-legend-item"><i className="lg-3"></i>İyi</span>
-            <span className="tracker-legend-item"><i className="lg-4"></i>Tam</span>
-            <span className="tracker-legend-item"><i className="lg-none"></i>Kayıt yok</span>
-          </div>
-
-          <div className="tracker-stats">
-            <div className="tracker-stat"><strong>${yearDays.length}</strong><span>gün kayıtlı</span></div>
-            <div className="tracker-stat"><strong>%${average}</strong><span>ortalama</span></div>
-            <div className="tracker-stat"><strong>${bestStreak}</strong><span>en iyi seri</span></div>
-          </div>
-
-          <p className="tracker-compare">
-            Bu hafta <strong>${thisWeek} görev</strong> · geçen hafta ${lastWeek}
-            ${weekDiff === 0 ? ' · aynı tempoda.' : weekDiff > 0 ? html` · <strong>+${weekDiff}</strong> artış.` : ` · ${Math.abs(weekDiff)} eksik, yarın telafi edilir.`}
-          </p>
-
-          <div className="tracker-chips" role="group" aria-label="Dönem seçimi">
-            <button type="button" className=${`tracker-chip${period === 'year' ? ' is-active' : ''}`} aria-pressed=${period === 'year'} onClick=${() => setPeriod('year')}>Tüm yıl</button>
-            ${TRACKER_MONTHS.map((label, index) => html`
-              <button
-                key=${label}
-                type="button"
-                className=${`tracker-chip${period === String(index) ? ' is-active' : ''}`}
-                aria-pressed=${period === String(index)}
-                onClick=${() => setPeriod(String(index))}
-              >${label}</button>
-            `)}
-          </div>
-        </div>
-      `}
+      <div className="tracker-stats">
+        <div className="tracker-stat"><strong>${yearDays.length}</strong><span>gün kayıtlı</span></div>
+        <div className="tracker-stat"><strong>%${average}</strong><span>ortalama</span></div>
+        <div className="tracker-stat"><strong>${bestStreak}</strong><span>en iyi seri</span></div>
+      </div>
     </article>
 
-    ${loading ? null : html`
-      <article className="streak-hero" aria-label="Güncel seri">
-        <span className="streak-flame" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M12 21a7 7 0 0 0 7-7c0-4-4-6-4-11-5 3-7 7-6 10-2-1-3-3-3-3a9 9 0 0 0 6 11Z" /></svg>
-        </span>
-        <div className="streak-copy">
-          <strong>${state.streak}</strong>
-          <span>gün üst üste</span>
-          <small>${bestStreak > state.streak ? `En iyi: ${bestStreak} gün` : state.streak > 0 ? 'En iyi serin bu' : 'Bugün ilk günün olabilir'}</small>
+    <div className="month-cards" role="group" aria-label="Dönem seçimi" data-no-swipe="true">
+      <button type="button" className="month-card" aria-pressed=${month === null} style=${{ '--i': 0 }} onClick=${() => setMonth(null)}>
+        <span className="month-mini" aria-hidden="true">${Array.from({ length: 35 }, (_, index) => {
+          const day = new Date(year, 0, 1 + index * 10);
+          return html`<i key=${index} className=${classFor(dateKey(day))}></i>`;
+        })}</span>
+        Tümü
+      </button>
+      ${cards.map((card, position) => html`
+        <button key=${card.label} type="button" className="month-card" aria-pressed=${month === card.index} style=${{ '--i': position + 1 }} onClick=${() => setMonth(card.index)}>
+          <span className="month-mini" aria-hidden="true">${buildMonthWeeks(year, card.index).flat().map((day, index) => html`<i key=${index} className=${day ? classFor(dateKey(new Date(year, card.index, day))) : 'is-blank'}></i>`)}</span>
+          ${card.label}
+        </button>
+      `)}
+    </div>
+
+    ${month === null ? null : html`
+      <article className="tracker-card tracker-zoom" key=${`${month}-${metric}`}>
+        <h2>${TRACKER_MONTHS[month]} ${year}</h2>
+        <div className="tracker-zoom-weekdays" aria-hidden="true">
+          ${TRACKER_WEEKDAYS.map((day) => html`<span key=${day}>${day}</span>`)}
         </div>
-        <span className="streak-badge">${state.streak > 0 ? 'DEVAM' : 'BAŞLA'}</span>
+        <div className="tracker-zoom-grid">
+          ${zoomWeeks.flat().map((day, index) => {
+            if (!day) return html`<span key=${index} className="zoom-day is-blank"></span>`;
+            const key = dateKey(new Date(year, month, day));
+            return html`<button key=${key} type="button" className=${`zoom-day ${classFor(key)}${key === (picked || todayKey) ? ' is-today' : ''}`} style=${{ '--i': index }} disabled=${key > todayKey} aria-label=${`${day} ${TRACKER_MONTHS[month]}: ${trackerDetail(metric, key)}`} onClick=${() => setPicked(key)}>${day}</button>`;
+          })}
+        </div>
       </article>
     `}
+
+    <article className="streak-hero" aria-label="Güncel seri">
+      <span className="streak-flame" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 21a7 7 0 0 0 7-7c0-4-4-6-4-11-5 3-7 7-6 10-2-1-3-3-3-3a9 9 0 0 0 6 11Z" /></svg>
+      </span>
+      <div className="streak-copy">
+        <strong>${state.streak}</strong>
+        <span>gün üst üste</span>
+        <small>${bestStreak > state.streak ? `En iyi: ${bestStreak} gün` : state.streak > 0 ? 'En iyi serin bu' : 'Bugün ilk günün olabilir'}</small>
+      </div>
+    </article>
+
+    <${DayDetail} day=${picked || todayKey} />
+
+    <p className="tracker-compare">
+      Bu hafta <strong>${thisWeek} görev</strong> · geçen hafta ${lastWeek}
+      ${weekDiff === 0 ? ' · aynı tempoda.' : weekDiff > 0 ? html` · <strong>+${weekDiff}</strong> artış.` : ` · ${Math.abs(weekDiff)} eksik, yarın telafi edilir.`}
+    </p>
   `;
 }
 
@@ -1054,16 +1025,23 @@ function WaterTracker() {
   const goal = Number.isFinite(state.waterGoal) ? state.waterGoal : 2000;
   const percent = Math.min(100, Math.round((total / goal) * 100));
   const remaining = Math.max(0, goal - total);
-  const milestones = [0.25, 0.5, 0.75, 1].map((ratio) => Math.round(goal * ratio));
   const [weightDraft, setWeightDraft] = useState(state.waterWeight ? String(state.waterWeight) : '');
   const weight = Number(weightDraft.replace(',', '.'));
   const suggested = weightDraft.trim() !== '' && Number.isFinite(weight) && weight >= 30 && weight <= 220
     ? Math.min(4000, Math.max(1500, Math.round((weight * 35) / 250) * 250))
     : null;
 
+  const [splash, setSplash] = useState(0);
+  const [pouring, setPouring] = useState(false);
+  const pourTimer = React.useRef(0);
+
   const addWater = (amount) => {
     const current = Array.isArray(state.waterLogByDate[today]) ? state.waterLogByDate[today] : [];
     state.waterLogByDate[today] = [...current, amount];
+    setSplash((count) => count + 1);
+    setPouring(true);
+    window.clearTimeout(pourTimer.current);
+    pourTimer.current = window.setTimeout(() => setPouring(false), 1100);
     saveState();
   };
 
@@ -1096,8 +1074,8 @@ function WaterTracker() {
     showToast(`Hedef ${formatAmount(suggested)} olarak güncellendi.`);
   };
 
-  const liquidY = 8 + (1 - percent / 100) * 176;
-  const haloOpacity = Math.min(0.95, 0.2 + percent / 140);
+  const liquidY = total ? 252 - (percent / 100) * 196 : 266;
+  const bottlePath = 'M44 30h32v14c0 10 26 18 26 42v146c0 14-10 20-22 20H40c-12 0-22-6-22-20V86c0-24 26-32 26-42z';
 
   return html`
     <article className="water-card glass" aria-labelledby="water-title">
@@ -1106,56 +1084,38 @@ function WaterTracker() {
         <span className="water-badge" aria-live="polite"><strong>${percent}%</strong></span>
       </div>
       <div className="water-stage">
-        <div className="water-vessel">
-          <div className="water-halo" aria-hidden="true" style=${{ opacity: haloOpacity }}></div>
-          <svg className="water-glass" viewBox="0 0 140 190" role="img" aria-label=${`Su bardağı: yüzde ${percent} dolu, ${formatAmount(total)} / ${formatAmount(goal)}`}>
-            <defs>
-              <clipPath id="water-glass-clip">
-                <path d="M22 8 H118 L106 176 Q104 185 95 185 H45 Q36 185 34 176 Z" />
-              </clipPath>
-              <linearGradient id="water-liquid-grad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stopColor="#8fd4ff" />
-                <stop offset="0.5" stopColor="#468fff" />
-                <stop offset="1" stopColor="#2559d6" />
-              </linearGradient>
-            </defs>
-            <path className="water-glass-body" d="M22 8 H118 L106 176 Q104 185 95 185 H45 Q36 185 34 176 Z" />
-            <g clipPath="url(#water-glass-clip)" aria-hidden="true">
-              <g className="water-liquid-group" style=${{ transform: `translateY(${liquidY}px)` }}>
-                <rect x="0" y="0" width="140" height="200" fill="url(#water-liquid-grad)" />
-                <g className="water-wave-group">
-                  <path className="water-wave" d="M0 6 Q17.5 -4 35 6 T70 6 T105 6 T140 6 T175 6 T210 6 T245 6 T280 6 V30 H0 Z" />
-                  <path className="water-wave second" d="M0 10 Q17.5 2 35 10 T70 10 T105 10 T140 10 T175 10 T210 10 T245 10 T280 10 V34 H0 Z" />
+        <svg className="bottle" viewBox="0 0 120 260" role="img" aria-label=${`Su şişesi: yüzde ${percent} dolu, ${formatAmount(total)} / ${formatAmount(goal)}`}>
+          <defs>
+            <clipPath id="bottle-clip"><path d=${bottlePath} /></clipPath>
+            <linearGradient id="bottle-water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#9fe8ff" /><stop offset="1" stopColor="#2a72e8" /></linearGradient>
+            <linearGradient id="bottle-glass" x1="0" x2="1"><stop offset="0" stopColor="#fff" stopOpacity=".32" /><stop offset=".24" stopColor="#fff" stopOpacity=".04" /><stop offset=".76" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#fff" stopOpacity=".24" /></linearGradient>
+            <linearGradient id="bottle-cap" x1="0" x2="1"><stop offset="0" stopColor="#4a4a55" /><stop offset=".35" stopColor="#cfcfda" /><stop offset="1" stopColor="#3a3a44" /></linearGradient>
+          </defs>
+          <g clipPath="url(#bottle-clip)" aria-hidden="true">
+            <rect className="bottle-air" width="120" height="260" />
+            ${pouring ? html`<rect key=${`pour-${splash}`} className="pour" x="55" y="28" width="10" height="224" rx="5" />` : null}
+            <g className="bottle-rise">
+              <g className="bottle-level" style=${{ transform: `translateY(${liquidY}px)` }}>
+                <g key=${`slosh-${splash}`} className=${splash ? 'slosh is-on' : 'slosh'}>
+                  <path className="wave back" d="M-180 4Q-150-8-120 4T-60 4T0 4T60 4T120 4T180 4T240 4T300 4V320H-180Z" />
+                  <path className="wave" d="M-180 6Q-150 18-120 6T-60 6T0 6T60 6T120 6T180 6T240 6T300 6V320H-180Z" fill="url(#bottle-water)" />
                 </g>
+                ${[[40, 3], [78, 2], [60, 4], [88, 2.5], [52, 2]].map(([x, r], index) => html`<circle key=${index} className="bubble" cx=${x} cy="120" r=${r} style=${{ animationDelay: `${index * 0.6}s` }} />`)}
               </g>
             </g>
-            <path className="water-glass-shine" d="M38 26 L47 26 L55 160 L47 160 Z" />
-            <path className="water-glass-tick" d="M101 58 H111 M98 100 H110 M95 142 H109" />
-            <rect className="water-glass-rim" x="18" y="3" width="104" height="9" rx="4.5" />
-          </svg>
-        </div>
+            ${pouring ? html`<g key=${`drops-${splash}`} style=${{ transform: `translateY(${liquidY}px)` }}>${[-30, -16, 14, 28, -6].map((x, index) => html`<circle key=${index} className="drop" cx="60" cy="4" r=${2 + (index % 3)} style=${{ '--x': `${x}px`, animationDelay: `${0.25 + index * 0.05}s` }} />`)}</g>` : null}
+          </g>
+          <path d=${bottlePath} fill="url(#bottle-glass)" className="bottle-body" />
+          <path className="bottle-shine" d="M30 96v128M92 100v36" />
+          <path className="bottle-ticks" d="M86 120h12M90 148h8M86 176h12M90 204h8" />
+          <rect className="bottle-cap" x="40" y="6" width="40" height="24" rx="7" fill="url(#bottle-cap)" />
+          <path className="bottle-grip" d="M49 10v16M57 10v16M65 10v16M73 10v16" />
+        </svg>
         <div className="water-readout">
-          <span className="water-total"><strong>${formatAmount(total)}</strong><span>/ ${formatAmount(goal)}</span></span>
+          <span className="water-total" key=${total}><strong>${formatAmount(total)}</strong></span>
+          <span className="water-goal-text">hedef ${formatAmount(goal)}</span>
           <span className="water-remaining">${remaining > 0 ? `${formatAmount(remaining)} kaldı` : total === goal ? 'Hedef tamam' : `Hedef tamam · ${formatAmount(total - goal)} fazla`}</span>
-          <span className="water-hint">Bardak, şişe ya da litre ekle; toplam anında güncellenir.</span>
         </div>
-      </div>
-      <div className="water-milestones" aria-label="Su kilometre taşları">
-        ${milestones.map((milestone, index) => {
-          const reached = total >= milestone;
-          const fill = Math.min(100, Math.round((total / milestone) * 100));
-          return html`
-            <div className=${`water-milestone${reached ? ' is-reached' : ''}`} key=${`${milestone}-${index}`}>
-              <div className="water-mini-wrap" aria-hidden="true">
-                <span className="water-mini-cap"></span>
-                <div className="water-mini">
-                  <span className="water-mini-fill" style=${{ height: `${fill}%` }}></span>
-                  ${reached ? html`<svg className="water-mini-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" /></svg>` : null}
-                </div>
-              </div>
-              <span className="water-mini-label">${formatAmount(milestone)}</span>
-            </div>`;
-        })}
       </div>
       <div className="water-actions">
         ${WATER_AMOUNTS.map((item) => html`
