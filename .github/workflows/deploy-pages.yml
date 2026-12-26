@@ -30,6 +30,7 @@ jobs:
           mkdir -p _site/vendor
           cp index.html styles.css app.js guides.js products.js academy.js react-ui.js features.js journal.js sw.js manifest.webmanifest download.html Ascend-Site-Tanitimi.txt _site/
           cp -R vendor/. _site/vendor/
+          cp -R icons _site/
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:

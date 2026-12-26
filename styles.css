@@ -27,7 +27,9 @@ summary::-webkit-details-marker { display: none; }
 .boot-line { display: none; }
 .boot-name { font: italic 32px var(--serif); }
 @keyframes boot-out { to { opacity: 0; visibility: hidden; } }
-.boot-mark, .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 12px; background: linear-gradient(135deg, var(--a), var(--b)); color: #0b1020; }
+.boot-mark { width: 112px; height: 112px; }
+.brand-mark { width: 44px; height: 44px; }
+.dialog-logo { display: block; width: 64px; height: 64px; margin-bottom: 12px; }
 
 .aurora { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
 .aurora i { position: absolute; width: 130vmax; height: 130vmax; max-width: 900px; max-height: 900px; border-radius: 50%; animation: drift 16s ease-in-out infinite alternate; }

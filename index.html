@@ -9,6 +9,9 @@
   <meta name="apple-mobile-web-app-title" content="Ascend">
   <meta name="description" content="Bakım, saç, duruş, konuşma ve stil: 36 rehber, 19 adımlı rutin, su takibi ve yıllık tutarlılık haritası.">
   <title>Ascend — Bakımlı görünmek şans değil</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="./icons/logo-64.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/logo-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="stylesheet" href="./styles.css">
   <script src="./guides.js" defer></script>
@@ -25,7 +28,7 @@
 </head>
 <body>
   <div class="boot" id="boot" aria-hidden="true">
-    <div class="boot-mark"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></div>
+    <img class="boot-mark" src="./icons/logo-512.png" alt="" width="112" height="112">
     <span class="boot-name">ASCEND</span>
     <span class="boot-line"><i></i></span>
   </div>
@@ -35,7 +38,7 @@
   <div class="app-shell">
     <header class="topbar">
       <a class="brand" href="#bugun" aria-label="Ascend ana sayfa" data-nav="home">
-        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        <img class="brand-mark" src="./icons/logo-192.png" alt="" width="44" height="44">
         <span class="brand-copy"><strong>ASCEND</strong></span>
       </a>
       <div class="top-actions">
@@ -276,7 +279,7 @@
 
   <dialog class="install-dialog" id="install-dialog">
     <form method="dialog"><button class="dialog-close" aria-label="Kapat">×</button></form>
-    <div class="dialog-symbol">↗</div><span class="eyebrow muted">ASCEND • ANA EKRAN</span><h2>Cebinde her gün.</h2>
+    <img class="dialog-logo" src="./icons/logo-192.png" alt="" width="64" height="64"><span class="eyebrow muted">ASCEND • ANA EKRAN</span><h2>Cebinde her gün.</h2>
     <p id="install-instructions">Safari’de Paylaş düğmesine, ardından “Ana Ekrana Ekle” seçeneğine dokun. Uygulama simgesi ana ekranda görünür.</p>
     <button class="primary-button" id="install-confirm" type="button">Tamam</button>
   </dialog>
@@ -295,7 +298,7 @@
 
   <dialog class="install-dialog welcome-dialog" id="welcome-dialog">
     <form method="dialog"><button class="dialog-close" aria-label="Kapat">×</button></form>
-    <div class="dialog-symbol">↗</div>
+    <img class="dialog-logo" src="./icons/logo-192.png" alt="" width="64" height="64">
     <span class="eyebrow muted">ASCEND’E HOŞ GELDİN</span>
     <h2>Üç adımda başla.</h2>
     <ul class="welcome-list">
